@@ -152,21 +152,28 @@
         <div
           class="absolute inset-4 bg-white rounded-xl shadow-xl flex flex-col overflow-hidden"
         >
-          <div class="flex items-center justify-between p-3 border-b">
-            <button
-              id="modalClose"
-              class="px-4 py-2 text-gray-700 hover:text-gray-900 hover:bg-gray-100 rounded-lg border border-gray-300 text-sm"
-            >
-              ← Back
-            </button>
-            <h3 id="modalTitle" class="font-semibold">School Bus Violations</h3>
-            <!-- <button
-              id="goHome"
-              class="px-4 py-2 bg-brand text-white rounded-lg hover:opacity-90 text-sm"
-            >
-              🏠 Home
-            </button> -->
+          <div class="grid grid-cols-3 items-center p-3 border-b">
+            <div class="col-start-1">
+              <button
+                id="modalClose"
+                class="px-4 py-2 text-gray-700 hover:text-gray-900 hover:bg-gray-100 rounded-lg border border-gray-300 text-sm"
+              >
+                ← Back
+              </button>
+            </div>
+            <div class="col-start-2 text-center">
+              <h3 id="modalTitle" class="font-semibold">Service</h3>
+            </div>
+            <div class="col-start-3 text-right">
+              <button
+                id="goHome"
+                class="px-4 py-2 bg-brand text-white rounded-lg hover:opacity-90 text-sm"
+              >
+                🏠 Home
+              </button>
+            </div>
           </div>
+
           <div class="relative flex-1">
             <div
               id="modalLoader"
@@ -243,6 +250,8 @@
         const frame = document.getElementById("modalFrame");
         const loader = document.getElementById("modalLoader");
         const modalTitle = document.getElementById("modalTitle");
+        const backBtn = document.getElementById("modalClose");
+        const homeBtn = document.getElementById("goHome");
 
         let inactivityTimeout, countdownInterval;
         const inactivityPrompt = document.getElementById("inactivityPrompt");
@@ -256,7 +265,6 @@
           inactivityPrompt.classList.add("hidden");
           frame.src = "about:blank";
           modal.classList.add("hidden");
-
           if (parseHash()) clearHash();
           window.location.href = "index.html";
         }
@@ -280,12 +288,14 @@
             }
           }, 1000);
         }
-        extendBtn.addEventListener("click", () => {
-          inactivityPrompt.classList.add("hidden");
-          clearInterval(countdownInterval);
-          startInactivityTimer();
-        });
+        if (extendBtn)
+          extendBtn.addEventListener("click", () => {
+            inactivityPrompt.classList.add("hidden");
+            clearInterval(countdownInterval);
+            startInactivityTimer();
+          });
 
+        // ----- History for CPC only -----
         const HISTORY_KEY = "modal";
         let appDepth = 0;
 
@@ -317,18 +327,27 @@
         function openModal(
           url,
           title,
-          { pushHistory = false, replaceHistory = false } = {}
+          {
+            showBack = false,
+            showHome = true,
+            pushHistory = false,
+            replaceHistory = false,
+          } = {}
         ) {
           if (title) modalTitle.textContent = title;
+          // toggle controls based on tile type
+          backBtn.classList.toggle("hidden", !showBack);
+          homeBtn.classList.toggle("hidden", !showHome);
+
           loader.classList.remove("hidden");
           frame.src = url;
           modal.classList.remove("hidden");
           startInactivityTimer();
+
           if (pushHistory) pushModalState({ title, url });
           if (replaceHistory) replaceModalState({ title, url });
         }
 
-        // Hide loader once iframe loads; also forward activity events to timer
         frame.addEventListener("load", () => {
           loader.classList.add("hidden");
           try {
@@ -345,7 +364,10 @@
           const route = parseHash();
           if (route && route.url) {
             if (modal.classList.contains("hidden") || frame.src !== route.url) {
+              // When navigating within CPC history, keep Back + Home visible
               openModal(route.url, route.title || "Service", {
+                showBack: true,
+                showHome: true,
                 replaceHistory: true,
               });
             }
@@ -357,7 +379,7 @@
           }
         });
 
-        // Wire tiles using SITE_MAP/VARIANTS
+        // Wire tiles
         (function () {
           const variantId =
             (window.resolveVariant && window.resolveVariant()) || "cpc";
@@ -382,9 +404,30 @@
             el.addEventListener("click", () => {
               if (def.mode === "route") {
                 window.location.href = def.href;
+                return;
+              }
+
+              if (key === "schoolBus") {
+                // CPC: Back + Home + browser history
+                openModal(def.href, def.title, {
+                  showBack: true,
+                  showHome: true,
+                  pushHistory: true,
+                });
+              } else if (
+                ["dispute", "notify", "health", "parking"].includes(key)
+              ) {
+                // These: Home only
+                openModal(def.href, def.title, {
+                  showBack: false,
+                  showHome: true,
+                });
               } else {
-                const pushHist = key === "schoolBus";
-                openModal(def.href, def.title, { pushHistory: pushHist });
+                // Default: Home only
+                openModal(def.href, def.title, {
+                  showBack: false,
+                  showHome: true,
+                });
               }
             });
           });
@@ -393,7 +436,8 @@
             new Date().getFullYear();
         })();
 
-        document.getElementById("modalClose").addEventListener("click", () => {
+        // Back button closes CPC via history (if set) else just closes modal
+        backBtn.addEventListener("click", () => {
           if (parseHash()) {
             history.back();
           } else {
@@ -405,7 +449,8 @@
           inactivityPrompt.classList.add("hidden");
         });
 
-        document.getElementById("goHome").addEventListener("click", () => {
+        // Home button always returns home and clears history if present
+        homeBtn.addEventListener("click", () => {
           clearTimeout(inactivityTimeout);
           clearInterval(countdownInterval);
           if (parseHash()) clearHash();
@@ -414,12 +459,14 @@
 
         const initial = parseHash();
         if (initial && initial.url) {
+          // If loaded directly with hash (deep link), ensure Back+Home visible for CPC
           openModal(initial.url, initial.title || "Service", {
+            showBack: true,
+            showHome: true,
             replaceHistory: true,
           });
         }
 
-        // Footer year
         document.getElementById("year").textContent = new Date().getFullYear();
       })();
     </script>

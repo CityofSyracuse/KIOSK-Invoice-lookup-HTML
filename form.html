@@ -37,7 +37,6 @@
         body * {
           visibility: hidden !important;
         }
-
         #modalFrame,
         #modalFrame * {
           visibility: visible !important;
@@ -51,7 +50,6 @@
           display: block !important;
           background: #fff !important;
         }
-
         .print-hide {
           display: none !important;
         }
@@ -71,21 +69,16 @@
         class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-start sm:items-center gap-4 flex-col sm:flex-row justify-between"
       >
         <div class="flex items-center gap-4 w-full sm:w-auto">
-          <button
-            id="headerBack"
-            class="px-4 py-2 text-gray-600 hover:text-gray-900 hover:bg-gray-100 rounded-lg border border-gray-300 transition text-sm"
-          >
-            ← Back
-          </button>
           <h1 class="text-xl font-semibold text-gray-800 text-center">
             Property Tax Statement Lookup
           </h1>
         </div>
-        <!-- <a
+        <a
           href="/"
           class="px-4 py-2 bg-brand text-white rounded-lg hover:opacity-90 transition text-sm flex-shrink-0"
-          >🏠 Home</a
-        > -->
+        >
+          🏠 Home
+        </a>
       </div>
     </div>
 
@@ -208,34 +201,33 @@
       </div>
     </div>
 
+    <!-- PDF Modal -->
     <div id="modal" class="fixed inset-0 z-50 hidden bg-black/75">
       <div class="relative w-full h-full">
         <div
           class="absolute inset-4 bg-white rounded-xl shadow-xl flex flex-col overflow-hidden"
         >
-          <div
-            class="flex items-center justify-between p-3 border-b print-hide"
-          >
-            <button
-              id="modalClose"
-              class="px-4 py-2 text-gray-700 hover:text-gray-900 hover:bg-gray-100 rounded-lg border border-gray-300 transition text-sm"
-            >
-              ← Back
-            </button>
-            <h3 class="font-semibold">Tax Statement</h3>
-            <button
-              id="printBtn"
-              class="px-3 py-2 rounded-lg text-sm bg-brand text-white border border-brand hover:bg-white hover:text-brand"
-              disabled
-            >
-              🖨️ Print
-            </button>
-            <button
-              id="goHome"
-              class="px-4 py-2 bg-brand text-white rounded-lg border border-brand transition text-sm hover:bg-white hover:text-brand"
-            >
-              🏠 Home
-            </button>
+          <div class="grid grid-cols-3 items-center p-3 border-b print-hide">
+            <div class="col-start-1">
+              <button
+                id="modalClose"
+                class="px-4 py-2 text-gray-700 hover:text-gray-900 hover:bg-gray-100 rounded-lg border border-gray-300 transition text-sm"
+              >
+                ← Back
+              </button>
+            </div>
+            <div class="col-start-2 text-center">
+              <h3 class="font-semibold">Tax Statement</h3>
+            </div>
+            <div class="col-start-3 text-right">
+              <button
+                id="printBtn"
+                class="px-3 py-2 rounded-lg text-sm bg-brand text-white border border-brand hover:bg-white hover:text-brand"
+                disabled
+              >
+                🖨️ Print
+              </button>
+            </div>
           </div>
 
           <div class="relative flex-1">
@@ -271,12 +263,6 @@
 
     <script>
       (function () {
-        const v = (window.resolveVariant && window.resolveVariant()) || "cpc";
-        if (v === "mvb" && !location.pathname.endsWith("form.html")) {
-          window.location.replace("index.html");
-          return;
-        }
-
         const CSV_URL = "CSV/Data.csv";
         const DISPLAY_LIMIT = 100;
 
@@ -294,9 +280,7 @@
         const modal = document.getElementById("modal");
         const frame = document.getElementById("modalFrame");
         const loader = document.getElementById("modalLoader");
-        const headerBack = document.getElementById("headerBack");
         const modalClose = document.getElementById("modalClose");
-        const goHomeBtn = document.getElementById("goHome");
         const printBtn = document.getElementById("printBtn");
 
         // Helpers
@@ -492,7 +476,6 @@
             yearSelect.value || String(new Date().getFullYear())
           ).trim();
           const billType = billTypeSelect.value || "cityschool";
-
           return (
             `https://syracuse.go2gov.net/faces/statements?type=${encodeURIComponent(
               billType
@@ -512,12 +495,13 @@
           modal.classList.remove("hidden");
         }
 
-        // When the PDF is ready to view, enable print
+        // Enable print after load
         frame.addEventListener("load", () => {
           loader.classList.add("hidden");
           printBtn.disabled = false;
         });
 
+        // Print the iframe if possible, else fallback to window.print()
         printBtn.addEventListener("click", () => {
           try {
             if (
@@ -535,7 +519,6 @@
               return;
             }
           } catch (_) {}
-
           window.print();
         });
 
@@ -543,13 +526,7 @@
           frame.src = "about:blank";
           modal.classList.add("hidden");
         }
-        function goHome() {
-          if (!modal.classList.contains("hidden")) closeModalOnly();
-          window.location.href = "/";
-        }
-        headerBack.addEventListener("click", goHome);
         modalClose.addEventListener("click", closeModalOnly);
-        goHomeBtn.addEventListener("click", goHome);
 
         loadCSV();
       })();
