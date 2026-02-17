@@ -1,27 +1,40 @@
 // which tiles show per site
 
 (function () {
+  const VALID_VARIANTS = ["cpc", "mvb", "dev"];
+
   function resolveVariant() {
     const qp = new URLSearchParams(location.search).get("site");
-    if (qp) return qp.toLowerCase();
+
+    if (qp) {
+      const normalized = qp.toLowerCase().trim();
+      if (VALID_VARIANTS.includes(normalized)) {
+        return normalized;
+      }
+    }
+
+    // Hostname fallback
     const host = location.hostname.toLowerCase();
-    // Commenting this out because of cpcviolationlookup domain is main page now.
-    // After we change the domain, we will need to uncomment this.
-    // if (host.includes("cpc")) return "cpc";
+
+    if (host.includes("cpc")) return "cpc";
+    if (host.includes("mvb")) return "mvb";
     if (host.includes("dev")) return "dev";
-    return "mvb"; // default
+
+    // default
+    return "mvb";
   }
 
   window.VARIANTS = {
     cpc: {
-      tiles: ["taxes", "schoolBus", "dispute", "notify"], // what to display
-      order: ["taxes", "schoolBus", "dispute", "parking", "health", "notify"], // tile order
+      tiles: ["taxes", "schoolBus", "notify"],
+      order: ["taxes", "schoolBus", "dispute", "parking", "health", "notify"],
     },
 
     mvb: {
       tiles: ["schoolBus", "notify"],
       order: ["schoolBus", "parking", "health", "notify"],
     },
+
     dev: {
       tiles: ["taxes", "schoolBus", "dispute", "parking", "health", "notify"],
       order: ["taxes", "schoolBus", "dispute", "parking", "health", "notify"],
