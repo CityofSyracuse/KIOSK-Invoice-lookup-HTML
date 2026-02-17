@@ -1,12 +1,12 @@
 ﻿# KIOSK-Invoice-lookup
 
-This is a static kiosk app for the City Payment Center.  
-It runs on HTML/JS with Tailwind CSS. Hosted on Netlify @ https://cpcviolationlookup.netlify.app/ 
+This is a static kiosk app for the City Payment Center & MVB
+Hosting: [CPC](https://syr-kiosk-cpc.netlify.app/), [MVB](https://syr-kiosk-mvb.netlify.app/), [DEV](https://syr-kiosk-dev.netlify.app/)
 
 ---
 
 ## What it does
-- **Home screen (`index.html`)**: 4 tiles
+- **Home screen (`index.html`)**: 
   - **Taxes** → goes to the tax lookup form
   - **School Bus Violations** 
   - **Parking Tickets** → links to city ticket search
