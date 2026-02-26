@@ -324,6 +324,17 @@
           appDepth = Math.max(0, appDepth - 1);
         }
 
+        // toggle for maintenance mode. set to `true` when the property-alert
+        // tool is offline and you want to show the maintenance notice instead of
+        // loading the iframe.
+        //
+        // (It only applies to the resident_contact/notify tile.)
+        let maintenanceMode = true;
+
+        // keep track of the last URL loaded so we can suppress the loader hide
+        // when the notice is showing.
+        let lastUrl = "";
+
         function openModal(
           url,
           title,
@@ -339,8 +350,27 @@
           backBtn.classList.toggle("hidden", !showBack);
           homeBtn.classList.toggle("hidden", !showHome);
 
+          // determine whether we should show the maintenance message instead of
+          // loading the URL. we only do this when the flag is enabled and it's
+          // the resident contact page.
+          const isMaintenance = maintenanceMode && url.includes("resident_contact");
+          lastUrl = url; // remember for the load handler
+
+          if (isMaintenance) {
+            // show a custom message instead of the spinner
+            loader.innerHTML =
+              `<h4 class="p-4 text-center text-gray-800">
+The property alert tool is currently down for maintenance as of Feb. 26th, 2026. We are working to have this back up shortly.
+              </h4>`;
+            // do not touch the iframe src so it remains blank
+          } else {
+            // restore default spinner markup and load the frame
+            loader.innerHTML =
+              `<div class="w-10 h-10 border-4 border-gray-200 border-t-gray-800 rounded-full animate-spin"></div>`;
+            frame.src = url;
+          }
+
           loader.classList.remove("hidden");
-          frame.src = url;
           modal.classList.remove("hidden");
           startInactivityTimer();
 
@@ -349,15 +379,18 @@
         }
 
         frame.addEventListener("load", () => {
-          loader.classList.add("hidden");
-          try {
-            const w = frame.contentWindow;
-            ["mousemove", "keydown", "click", "scroll", "touchstart"].forEach(
-              (evt) => {
-                w.addEventListener(evt, startInactivityTimer);
-              }
-            );
-          } catch (e) {}
+          // only hide the loader if we weren't showing the maintenance message
+          if (!(maintenanceMode && lastUrl.includes("resident_contact"))) {
+            loader.classList.add("hidden");
+            try {
+              const w = frame.contentWindow;
+              ["mousemove", "keydown", "click", "scroll", "touchstart"].forEach(
+                (evt) => {
+                  w.addEventListener(evt, startInactivityTimer);
+                }
+              );
+            } catch (e) {}
+          }
         });
 
         window.addEventListener("popstate", () => {
