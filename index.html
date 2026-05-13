@@ -3,11 +3,79 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#002756" />
     <title>City of Syracuse</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
-      tailwind.config = { theme: { extend: { colors: { brand: "#002756" } } } };
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              brand: {
+                DEFAULT: "#002756",
+                50: "#f1f5fa",
+                100: "#dbe5f0",
+                600: "#003a7a",
+                700: "#002756",
+              },
+            },
+            fontFamily: {
+              sans: [
+                "Inter",
+                "system-ui",
+                "-apple-system",
+                "Segoe UI",
+                "Roboto",
+                "Helvetica Neue",
+                "Arial",
+                "sans-serif",
+              ],
+            },
+            boxShadow: {
+              card: "0 1px 2px rgba(15,23,42,0.04), 0 4px 16px rgba(15,23,42,0.04)",
+              "card-hover":
+                "0 8px 28px rgba(0, 39, 86, 0.14), 0 2px 6px rgba(0, 39, 86, 0.06)",
+            },
+            maxWidth: {
+              "8xl": "88rem",
+            },
+          },
+        },
+      };
     </script>
+    <style>
+      html {
+        -webkit-text-size-adjust: 100%;
+        text-size-adjust: 100%;
+      }
+      body {
+        font-feature-settings: "cv11", "ss01", "ss03";
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+      .hero-title {
+        font-size: clamp(2rem, 1.2rem + 3.2vw, 3.75rem);
+        line-height: 1.05;
+        letter-spacing: -0.02em;
+      }
+      .hero-eyebrow {
+        font-size: clamp(0.75rem, 0.65rem + 0.2vw, 0.875rem);
+      }
+      .card-title {
+        font-size: clamp(1.25rem, 1rem + 0.8vw, 1.625rem);
+      }
+      .card-sub {
+        font-size: clamp(0.9375rem, 0.85rem + 0.25vw, 1.0625rem);
+      }
+    </style>
     <script
       async
       src="https://www.googletagmanager.com/gtag/js?id=G-YG8LR3REXB"
@@ -32,119 +100,343 @@
     />
   </head>
 
-  <body class="min-h-screen bg-white">
-    <header class="bg-brand text-white">
-      <div
-        class="max-w-2xl mx-auto px-4 py-3 flex items-center justify-between"
-      >
-        <a href="index.html" class="flex items-center gap-2">
-          <img
-            src="./ImagesAssets/syracuse_logo.png"
-            alt="City of Syracuse Logo"
-            class="h-8 w-auto"
-          />
-          <span class="text-2xl font-semibold">City of Syracuse</span>
-        </a>
-        <nav aria-label="Primary"></nav>
+  <body
+    class="min-h-screen bg-white font-sans text-gray-900 antialiased flex flex-col"
+  >
+    <header class="sticky top-0 z-40 bg-brand text-white shadow-sm">
+      <div class="max-w-8xl mx-auto px-5 sm:px-8 lg:px-12">
+        <div class="flex items-center justify-between h-16 md:h-20 gap-4">
+          <a
+            href="index.html"
+            class="flex items-center gap-3 md:gap-4 group min-w-0"
+          >
+            <img
+              src="./ImagesAssets/syracuse_logo.png"
+              alt=""
+              class="h-9 md:h-11 w-auto flex-shrink-0"
+            />
+            <span
+              class="text-lg md:text-2xl font-bold tracking-tight truncate"
+            >
+              City of Syracuse
+            </span>
+          </a>
+          <nav
+            aria-label="Primary"
+            class="hidden md:flex items-center gap-1 flex-shrink-0"
+          >
+            <a
+              href="index.html"
+              class="px-4 py-2 text-sm font-semibold text-white bg-white/15 rounded-lg"
+              aria-current="page"
+            >
+              Services
+            </a>
+            <a
+              href="https://www.syr.gov"
+              target="_blank"
+              rel="noopener"
+              class="px-4 py-2 text-sm font-medium text-white/80 hover:text-white hover:bg-white/10 rounded-lg transition-colors"
+            >
+              syr.gov
+            </a>
+          </nav>
+        </div>
       </div>
     </header>
 
-    <div class="max-w-2xl mx-auto">
-      <div class="text-center my-6">
-        <h2
-          class="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-brand"
-        >
-          Select a service to get started
-        </h2>
-      </div>
+    <main class="flex-1">
+      <section
+        class="max-w-8xl mx-auto px-5 sm:px-8 lg:px-12 pt-8 md:pt-12 pb-4 md:pb-6"
+      >
+        <div class="max-w-3xl">
+          <p
+            class="hero-eyebrow font-semibold text-brand uppercase tracking-[0.2em] mb-3"
+          >
+            Self-service kiosk
+          </p>
+          <h1 class="hero-title font-extrabold text-gray-900">
+            Select a service<br />
+            <span class="text-brand">to get started.</span>
+          </h1>
+        </div>
+      </section>
 
-      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-3 gap-4">
-        <button
-          data-tile="taxes"
-          class="bg-white border-2 border-gray-300 rounded-lg aspect-square p-4 flex flex-col items-center justify-center transition duration-300 hover:scale-105 hover:shadow-lg"
-        >
-          <img
-            src="./ImagesAssets/taxes.png"
-            alt="Taxes"
-            class="w-16 h-16 mb-2"
-          />
-          <h3 class="text-brand font-semibold text-lg sm:text-xl text-center">
-            Print Property Tax Bill
-          </h3>
-        </button>
+      <section
+        class="max-w-8xl mx-auto px-5 sm:px-8 lg:px-12 pb-8 md:pb-12"
+        aria-label="Services"
+      >
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-5">
+          <button
+            data-tile="taxes"
+            class="group flex items-start gap-5 bg-white rounded-2xl border border-gray-200 shadow-card p-5 md:p-6 text-left transition-all duration-200 ease-out hover:border-brand/30 hover:shadow-card-hover hover:-translate-y-0.5 active:scale-[0.99] focus:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
+          >
+            <div
+              class="flex h-16 w-16 md:h-20 md:w-20 items-center justify-center rounded-xl bg-brand/5 group-hover:bg-brand/10 transition-colors flex-shrink-0"
+            >
+              <img
+                src="./ImagesAssets/taxes.png"
+                alt=""
+                class="h-10 w-10 md:h-12 md:w-12 object-contain"
+              />
+            </div>
+            <div class="flex-1 min-w-0">
+              <h3
+                class="card-title font-bold text-gray-900 leading-tight mb-1.5"
+              >
+                Print Property Tax Bill
+              </h3>
+              <p class="card-sub text-gray-600 leading-relaxed">
+                View and print your property tax summary.
+              </p>
+              <span
+                class="inline-flex items-center gap-1.5 mt-3 md:mt-4 text-sm md:text-base font-semibold text-brand/70 group-hover:text-brand transition-colors"
+              >
+                Continue
+                <svg
+                  class="w-4 h-4 md:w-5 md:h-5 transition-transform group-hover:translate-x-0.5"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.25"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M9 5l7 7-7 7"
+                  />
+                </svg>
+              </span>
+            </div>
+          </button>
 
-        <!-- School Zone Traffic Enforcement (CPC) -->
-        <button
-          data-tile="schoolBus"
-          class="bg-white border-2 border-gray-300 rounded-lg aspect-square p-4 gap-2 flex flex-col items-center justify-center transition duration-300 hover:scale-105 hover:shadow-lg"
-        >
-          <img
-            src="./ImagesAssets/schoolBus.png"
-            alt="School Zone Violations"
-            class="w-16 h-16 mb-2"
-          />
-          <h3 class="text-brand font-semibold text-lg text-center">
-            School Zone Traffic Enforcement Lookup
-          </h3>
-        </button>
+          <button
+            data-tile="schoolBus"
+            class="group flex items-start gap-5 bg-white rounded-2xl border border-gray-200 shadow-card p-5 md:p-6 text-left transition-all duration-200 ease-out hover:border-brand/30 hover:shadow-card-hover hover:-translate-y-0.5 active:scale-[0.99] focus:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
+          >
+            <div
+              class="flex h-16 w-16 md:h-20 md:w-20 items-center justify-center rounded-xl bg-brand/5 group-hover:bg-brand/10 transition-colors flex-shrink-0"
+            >
+              <img
+                src="./ImagesAssets/schoolBus.png"
+                alt=""
+                class="h-10 w-10 md:h-12 md:w-12 object-contain"
+              />
+            </div>
+            <div class="flex-1 min-w-0">
+              <h3
+                class="card-title font-bold text-gray-900 leading-tight mb-1.5"
+              >
+                School-Zone Enforcement
+              </h3>
+              <p class="card-sub text-gray-600 leading-relaxed">
+                Look up a school-zone speed violation.
+              </p>
+              <span
+                class="inline-flex items-center gap-1.5 mt-3 md:mt-4 text-sm md:text-base font-semibold text-brand/70 group-hover:text-brand transition-colors"
+              >
+                Continue
+                <svg
+                  class="w-4 h-4 md:w-5 md:h-5 transition-transform group-hover:translate-x-0.5"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.25"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M9 5l7 7-7 7"
+                  />
+                </svg>
+              </span>
+            </div>
+          </button>
 
-        <button
-          data-tile="parking"
-          class="hidden bg-white border-2 border-gray-300 rounded-lg aspect-square p-4 flex flex-col items-center justify-center transition duration-300 hover:scale-105 hover:shadow-lg"
-        >
-          <img
-            src="./ImagesAssets/carImage.png"
-            alt="Parking Ticket"
-            class="w-16 h-16 mb-2"
-          />
-          <h3 class="text-brand font-semibold text-lg sm:text-xl text-center">
-            Parking Ticket Lookup
-          </h3>
-        </button>
+          <button
+            data-tile="parking"
+            class="group hidden flex items-start gap-5 bg-white rounded-2xl border border-gray-200 shadow-card p-5 md:p-6 text-left transition-all duration-200 ease-out hover:border-brand/30 hover:shadow-card-hover hover:-translate-y-0.5 active:scale-[0.99] focus:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
+          >
+            <div
+              class="flex h-16 w-16 md:h-20 md:w-20 items-center justify-center rounded-xl bg-brand/5 group-hover:bg-brand/10 transition-colors flex-shrink-0"
+            >
+              <img
+                src="./ImagesAssets/carImage.png"
+                alt=""
+                class="h-10 w-10 md:h-12 md:w-12 object-contain"
+              />
+            </div>
+            <div class="flex-1 min-w-0">
+              <h3
+                class="card-title font-bold text-gray-900 leading-tight mb-1.5"
+              >
+                Parking Ticket Lookup
+              </h3>
+              <p class="card-sub text-gray-600 leading-relaxed">
+                Find and pay a parking ticket.
+              </p>
+              <span
+                class="inline-flex items-center gap-1.5 mt-3 md:mt-4 text-sm md:text-base font-semibold text-brand/70 group-hover:text-brand transition-colors"
+              >
+                Continue
+                <svg
+                  class="w-4 h-4 md:w-5 md:h-5 transition-transform group-hover:translate-x-0.5"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.25"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M9 5l7 7-7 7"
+                  />
+                </svg>
+              </span>
+            </div>
+          </button>
 
-        <button
-          data-tile="health"
-          class="hidden bg-white border-2 border-gray-300 rounded-lg aspect-square p-4 flex flex-col items-center justify-center transition duration-300 hover:scale-105 hover:shadow-lg"
-        >
-          <img
-            src="./ImagesAssets/health.png"
-            alt="Health and Sanitation"
-            class="w-16 h-16 mb-2"
-          />
-          <h3 class="text-brand font-semibold text-lg sm:text-xl text-center">
-            Health and Sanitation Lookup
-          </h3>
-        </button>
+          <button
+            data-tile="health"
+            class="group hidden flex items-start gap-5 bg-white rounded-2xl border border-gray-200 shadow-card p-5 md:p-6 text-left transition-all duration-200 ease-out hover:border-brand/30 hover:shadow-card-hover hover:-translate-y-0.5 active:scale-[0.99] focus:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
+          >
+            <div
+              class="flex h-16 w-16 md:h-20 md:w-20 items-center justify-center rounded-xl bg-brand/5 group-hover:bg-brand/10 transition-colors flex-shrink-0"
+            >
+              <img
+                src="./ImagesAssets/health.png"
+                alt=""
+                class="h-10 w-10 md:h-12 md:w-12 object-contain"
+              />
+            </div>
+            <div class="flex-1 min-w-0">
+              <h3
+                class="card-title font-bold text-gray-900 leading-tight mb-1.5"
+              >
+                Health & Sanitation Lookup
+              </h3>
+              <p class="card-sub text-gray-600 leading-relaxed">
+                Find a code or sanitation citation.
+              </p>
+              <span
+                class="inline-flex items-center gap-1.5 mt-3 md:mt-4 text-sm md:text-base font-semibold text-brand/70 group-hover:text-brand transition-colors"
+              >
+                Continue
+                <svg
+                  class="w-4 h-4 md:w-5 md:h-5 transition-transform group-hover:translate-x-0.5"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.25"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M9 5l7 7-7 7"
+                  />
+                </svg>
+              </span>
+            </div>
+          </button>
 
-        <button
-          data-tile="dispute"
-          class="bg-white border-2 border-gray-300 rounded-lg aspect-square p-4 flex flex-col items-center justify-center transition duration-300 hover:scale-105 hover:shadow-lg"
-        >
-          <img
-            src="./ImagesAssets/health.png"
-            alt="Dispute"
-            class="w-16 h-16 mb-2"
-          />
-          <h3 class="text-brand font-semibold text-lg sm:text-xl text-center">
-            Dispute School Zone Ticket
-          </h3>
-        </button>
+          <button
+            data-tile="dispute"
+            class="group flex items-start gap-5 bg-white rounded-2xl border border-gray-200 shadow-card p-5 md:p-6 text-left transition-all duration-200 ease-out hover:border-brand/30 hover:shadow-card-hover hover:-translate-y-0.5 active:scale-[0.99] focus:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
+          >
+            <div
+              class="flex h-16 w-16 md:h-20 md:w-20 items-center justify-center rounded-xl bg-brand/5 group-hover:bg-brand/10 transition-colors flex-shrink-0"
+            >
+              <img
+                src="./ImagesAssets/dispute.png"
+                onerror="
+                  this.onerror = null;
+                  this.src = './ImagesAssets/health.png';
+                "
+                alt=""
+                class="h-10 w-10 md:h-12 md:w-12 object-contain"
+              />
+            </div>
+            <div class="flex-1 min-w-0">
+              <h3
+                class="card-title font-bold text-gray-900 leading-tight mb-1.5"
+              >
+                Dispute a School Zone Ticket
+              </h3>
+              <p class="card-sub text-gray-600 leading-relaxed">
+                Submit a dispute for a school-zone violation.
+              </p>
+              <span
+                class="inline-flex items-center gap-1.5 mt-3 md:mt-4 text-sm md:text-base font-semibold text-brand/70 group-hover:text-brand transition-colors"
+              >
+                Continue
+                <svg
+                  class="w-4 h-4 md:w-5 md:h-5 transition-transform group-hover:translate-x-0.5"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.25"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M9 5l7 7-7 7"
+                  />
+                </svg>
+              </span>
+            </div>
+          </button>
 
-        <button
-          data-tile="notify"
-          class="bg-white border-2 border-gray-300 rounded-lg aspect-square p-4 flex flex-col items-center justify-center transition duration-300 hover:scale-105 hover:shadow-lg"
-        >
-          <img
-            src="./ImagesAssets/subscribe.png"
-            alt="Subscribe"
-            class="w-16 h-16 mb-2"
-          />
-          <h3 class="text-brand font-semibold text-lg text-center">
-            Subscribe to Property Notifications
-          </h3>
-        </button>
-      </div>
-    </div>
+          <button
+            data-tile="notify"
+            class="group flex items-start gap-5 bg-white rounded-2xl border border-gray-200 shadow-card p-5 md:p-6 text-left transition-all duration-200 ease-out hover:border-brand/30 hover:shadow-card-hover hover:-translate-y-0.5 active:scale-[0.99] focus:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
+          >
+            <div
+              class="flex h-16 w-16 md:h-20 md:w-20 items-center justify-center rounded-xl bg-brand/5 group-hover:bg-brand/10 transition-colors flex-shrink-0"
+            >
+              <img
+                src="./ImagesAssets/subscribe.png"
+                alt=""
+                class="h-10 w-10 md:h-12 md:w-12 object-contain"
+              />
+            </div>
+            <div class="flex-1 min-w-0">
+              <h3
+                class="card-title font-bold text-gray-900 leading-tight mb-1.5"
+              >
+                Property Notifications
+              </h3>
+              <p class="card-sub text-gray-600 leading-relaxed">
+                Subscribe to alerts for your address.
+              </p>
+              <span
+                class="inline-flex items-center gap-1.5 mt-3 md:mt-4 text-sm md:text-base font-semibold text-brand/70 group-hover:text-brand transition-colors"
+              >
+                Continue
+                <svg
+                  class="w-4 h-4 md:w-5 md:h-5 transition-transform group-hover:translate-x-0.5"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.25"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M9 5l7 7-7 7"
+                  />
+                </svg>
+              </span>
+            </div>
+          </button>
+        </div>
+      </section>
+    </main>
 
     <!-- Modal -->
     <div id="modal" class="fixed inset-0 z-50 hidden bg-black/75">
@@ -221,26 +513,31 @@
       </div>
     </div>
 
-    <footer class="bg-slate-50 border-t mt-10">
-      <div class="max-w-2xl mx-auto px-4 py-10">
-        <div class="grid gap-8 md:grid-cols-2 items-start">
-          <div class="flex justify-center">
+    <footer class="bg-brand text-white mt-auto">
+      <div class="max-w-8xl mx-auto px-5 sm:px-8 lg:px-12 py-4 md:py-5">
+        <div
+          class="flex flex-col sm:flex-row items-center justify-between gap-3"
+        >
+          <div class="flex items-center gap-3">
             <img
               src="./ImagesAssets/cityLogo.png"
-              alt="City of Syracuse Logo"
-              class="h-16 sm:h-20 w-auto"
+              alt=""
+              class="h-7 md:h-8 w-auto"
             />
+            <span class="text-sm font-semibold text-white">
+              City of Syracuse
+            </span>
           </div>
-          <div>
-            <h3 class="font-semibold text-gray-800 mb-2">Contact Us</h3>
-            <p>
-              City Hall<br />233 East Washington Street<br />Syracuse, NY 13202
-            </p>
+          <div class="flex items-center gap-5 text-xs md:text-sm">
+            <span class="text-white/60">
+              City Hall · 233 E. Washington St · Syracuse, NY 13202
+            </span>
+            <span class="text-white/40 hidden sm:inline">·</span>
+            <span class="text-white/60">
+              &copy; <span id="year"></span> City of Syracuse
+            </span>
           </div>
         </div>
-        <p class="mt-8 text-center text-xs text-gray-500">
-          &copy; <span id="year"></span> City of Syracuse
-        </p>
       </div>
     </footer>
 

@@ -27,17 +27,17 @@
   window.VARIANTS = {
     cpc: {
       tiles: ["taxes", "schoolBus", "notify"],
-      order: ["taxes", "schoolBus", "dispute", "parking", "health", "notify"],
+      order: ["taxes", "notify", "schoolBus", "dispute", "parking", "health"],
     },
 
     mvb: {
-      tiles: ["schoolBus", "notify"],
-      order: ["schoolBus", "parking", "health", "notify"],
+      tiles: ["taxes", "schoolBus", "notify"],
+      order: ["taxes", "notify", "schoolBus", "parking", "health"],
     },
 
     dev: {
       tiles: ["taxes", "schoolBus", "dispute", "parking", "health", "notify"],
-      order: ["taxes", "schoolBus", "dispute", "parking", "health", "notify"],
+      order: ["taxes", "notify", "schoolBus", "dispute", "parking", "health"],
     },
   };
 
