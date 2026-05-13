@@ -31,8 +31,8 @@
     },
 
     mvb: {
-      tiles: ["taxes", "schoolBus", "notify"],
-      order: ["taxes", "notify", "schoolBus", "parking", "health"],
+      tiles: ["schoolBus", "notify"],
+      order: ["notify", "schoolBus", "parking", "health"],
     },
 
     dev: {
