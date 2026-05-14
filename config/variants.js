@@ -32,7 +32,7 @@
 
     mvb: {
       tiles: ["schoolBus", "notify"],
-      order: ["notify", "schoolBus", "parking", "health"],
+      order: ["schoolBus", "notify", "parking", "health"],
     },
 
     dev: {
