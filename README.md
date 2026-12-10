@@ -234,3 +234,7 @@ If you need a different property per environment, update the ID in `index.html` 
 
 - Replace `CSV/Data.csv`
 - Keep column order the same, or update indexes in `form.html`
+
+### Push updates to Netlify
+- Commit changes to GitHub
+- Because this is a private repository, you have to upload the changes to the Netlify site manually then trigger a redeploy. You can do this by going to the Netlify dashboard for the site, clicking "Deploys", and then clicking "Trigger deploy" > "Deploy site".
