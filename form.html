@@ -2,65 +2,380 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
     <meta name="theme-color" content="#002756" />
     <title>Account Summary Lookup – City of Syracuse</title>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
-      rel="stylesheet"
-    />
-
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-      tailwind.config = {
-        theme: {
-          extend: {
-            colors: {
-              brand: {
-                DEFAULT: "#002756",
-                50: "#f1f5fa",
-                100: "#dbe5f0",
-                600: "#003a7a",
-                700: "#002756",
-              },
-            },
-            fontFamily: {
-              sans: [
-                "Inter",
-                "system-ui",
-                "-apple-system",
-                "Segoe UI",
-                "Roboto",
-                "Helvetica Neue",
-                "Arial",
-                "sans-serif",
-              ],
-            },
-            boxShadow: {
-              card: "0 1px 2px rgba(15,23,42,0.04), 0 4px 16px rgba(15,23,42,0.04)",
-              "card-hover":
-                "0 8px 28px rgba(0, 39, 86, 0.14), 0 2px 6px rgba(0, 39, 86, 0.06)",
-            },
-            maxWidth: {
-              "8xl": "88rem",
-            },
-          },
-        },
-      };
-    </script>
-    <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
-    <script src="./config/site-map.js"></script>
-    <script src="./config/variants.js"></script>
-
     <style>
+      *,
+      :after,
+      :before {
+        --tw-border-spacing-x: 0;
+        --tw-border-spacing-y: 0;
+        --tw-translate-x: 0;
+        --tw-translate-y: 0;
+        --tw-rotate: 0;
+        --tw-skew-x: 0;
+        --tw-skew-y: 0;
+        --tw-scale-x: 1;
+        --tw-scale-y: 1;
+        --tw-pan-x: ;
+        --tw-pan-y: ;
+        --tw-pinch-zoom: ;
+        --tw-scroll-snap-strictness: proximity;
+        --tw-gradient-from-position: ;
+        --tw-gradient-via-position: ;
+        --tw-gradient-to-position: ;
+        --tw-ordinal: ;
+        --tw-slashed-zero: ;
+        --tw-numeric-figure: ;
+        --tw-numeric-spacing: ;
+        --tw-numeric-fraction: ;
+        --tw-ring-inset: ;
+        --tw-ring-offset-width: 0px;
+        --tw-ring-offset-color: #fff;
+        --tw-ring-color: rgba(59, 130, 246, 0.5);
+        --tw-ring-offset-shadow: 0 0 #0000;
+        --tw-ring-shadow: 0 0 #0000;
+        --tw-shadow: 0 0 #0000;
+        --tw-shadow-colored: 0 0 #0000;
+        --tw-blur: ;
+        --tw-brightness: ;
+        --tw-contrast: ;
+        --tw-grayscale: ;
+        --tw-hue-rotate: ;
+        --tw-invert: ;
+        --tw-saturate: ;
+        --tw-sepia: ;
+        --tw-drop-shadow: ;
+        --tw-backdrop-blur: ;
+        --tw-backdrop-brightness: ;
+        --tw-backdrop-contrast: ;
+        --tw-backdrop-grayscale: ;
+        --tw-backdrop-hue-rotate: ;
+        --tw-backdrop-invert: ;
+        --tw-backdrop-opacity: ;
+        --tw-backdrop-saturate: ;
+        --tw-backdrop-sepia: ;
+        --tw-contain-size: ;
+        --tw-contain-layout: ;
+        --tw-contain-paint: ;
+        --tw-contain-style: ;
+      }
+      ::backdrop {
+        --tw-border-spacing-x: 0;
+        --tw-border-spacing-y: 0;
+        --tw-translate-x: 0;
+        --tw-translate-y: 0;
+        --tw-rotate: 0;
+        --tw-skew-x: 0;
+        --tw-skew-y: 0;
+        --tw-scale-x: 1;
+        --tw-scale-y: 1;
+        --tw-pan-x: ;
+        --tw-pan-y: ;
+        --tw-pinch-zoom: ;
+        --tw-scroll-snap-strictness: proximity;
+        --tw-gradient-from-position: ;
+        --tw-gradient-via-position: ;
+        --tw-gradient-to-position: ;
+        --tw-ordinal: ;
+        --tw-slashed-zero: ;
+        --tw-numeric-figure: ;
+        --tw-numeric-spacing: ;
+        --tw-numeric-fraction: ;
+        --tw-ring-inset: ;
+        --tw-ring-offset-width: 0px;
+        --tw-ring-offset-color: #fff;
+        --tw-ring-color: rgba(59, 130, 246, 0.5);
+        --tw-ring-offset-shadow: 0 0 #0000;
+        --tw-ring-shadow: 0 0 #0000;
+        --tw-shadow: 0 0 #0000;
+        --tw-shadow-colored: 0 0 #0000;
+        --tw-blur: ;
+        --tw-brightness: ;
+        --tw-contrast: ;
+        --tw-grayscale: ;
+        --tw-hue-rotate: ;
+        --tw-invert: ;
+        --tw-saturate: ;
+        --tw-sepia: ;
+        --tw-drop-shadow: ;
+        --tw-backdrop-blur: ;
+        --tw-backdrop-brightness: ;
+        --tw-backdrop-contrast: ;
+        --tw-backdrop-grayscale: ;
+        --tw-backdrop-hue-rotate: ;
+        --tw-backdrop-invert: ;
+        --tw-backdrop-opacity: ;
+        --tw-backdrop-saturate: ;
+        --tw-backdrop-sepia: ;
+        --tw-contain-size: ;
+        --tw-contain-layout: ;
+        --tw-contain-paint: ;
+        --tw-contain-style: ;
+      } /*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/
+      *,
+      :after,
+      :before {
+        box-sizing: border-box;
+        border: 0 solid #e5e7eb;
+      }
+      :after,
+      :before {
+        --tw-content: "";
+      }
+      :host,
       html {
+        line-height: 1.5;
         -webkit-text-size-adjust: 100%;
-        text-size-adjust: 100%;
+        -moz-tab-size: 4;
+        -o-tab-size: 4;
+        tab-size: 4;
+        font-family:
+          Inter,
+          system-ui,
+          -apple-system,
+          Segoe UI,
+          Roboto,
+          Helvetica Neue,
+          Arial,
+          sans-serif;
+        font-feature-settings: normal;
+        font-variation-settings: normal;
+        -webkit-tap-highlight-color: transparent;
       }
       body {
+        margin: 0;
+        line-height: inherit;
+      }
+      hr {
+        height: 0;
+        color: inherit;
+        border-top-width: 1px;
+      }
+      abbr:where([title]) {
+        -webkit-text-decoration: underline dotted;
+        text-decoration: underline dotted;
+      }
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      h6 {
+        font-size: inherit;
+        font-weight: inherit;
+      }
+      a {
+        color: inherit;
+        text-decoration: inherit;
+      }
+      b,
+      strong {
+        font-weight: bolder;
+      }
+      code,
+      kbd,
+      pre,
+      samp {
+        font-family:
+          ui-monospace,
+          SFMono-Regular,
+          Menlo,
+          Monaco,
+          Consolas,
+          Liberation Mono,
+          Courier New,
+          monospace;
+        font-feature-settings: normal;
+        font-variation-settings: normal;
+        font-size: 1em;
+      }
+      small {
+        font-size: 80%;
+      }
+      sub,
+      sup {
+        font-size: 75%;
+        line-height: 0;
+        position: relative;
+        vertical-align: baseline;
+      }
+      sub {
+        bottom: -0.25em;
+      }
+      sup {
+        top: -0.5em;
+      }
+      table {
+        text-indent: 0;
+        border-color: inherit;
+        border-collapse: collapse;
+      }
+      button,
+      input,
+      optgroup,
+      select,
+      textarea {
+        font-family: inherit;
+        font-feature-settings: inherit;
+        font-variation-settings: inherit;
+        font-size: 100%;
+        font-weight: inherit;
+        line-height: inherit;
+        letter-spacing: inherit;
+        color: inherit;
+        margin: 0;
+        padding: 0;
+      }
+      button,
+      select {
+        text-transform: none;
+      }
+      button,
+      input:where([type="button"]),
+      input:where([type="reset"]),
+      input:where([type="submit"]) {
+        -webkit-appearance: button;
+        background-color: transparent;
+        background-image: none;
+      }
+      :-moz-focusring {
+        outline: auto;
+      }
+      :-moz-ui-invalid {
+        box-shadow: none;
+      }
+      progress {
+        vertical-align: baseline;
+      }
+      ::-webkit-inner-spin-button,
+      ::-webkit-outer-spin-button {
+        height: auto;
+      }
+      [type="search"] {
+        -webkit-appearance: textfield;
+        outline-offset: -2px;
+      }
+      ::-webkit-search-decoration {
+        -webkit-appearance: none;
+      }
+      ::-webkit-file-upload-button {
+        -webkit-appearance: button;
+        font: inherit;
+      }
+      summary {
+        display: list-item;
+      }
+      blockquote,
+      dd,
+      dl,
+      figure,
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      h6,
+      hr,
+      p,
+      pre {
+        margin: 0;
+      }
+      fieldset {
+        margin: 0;
+      }
+      fieldset,
+      legend {
+        padding: 0;
+      }
+      menu,
+      ol,
+      ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+      dialog {
+        padding: 0;
+      }
+      textarea {
+        resize: vertical;
+      }
+      input::-moz-placeholder,
+      textarea::-moz-placeholder {
+        opacity: 1;
+        color: #9ca3af;
+      }
+      input::placeholder,
+      textarea::placeholder {
+        opacity: 1;
+        color: #9ca3af;
+      }
+      [role="button"],
+      button {
+        cursor: pointer;
+      }
+      :disabled {
+        cursor: default;
+      }
+      audio,
+      canvas,
+      embed,
+      iframe,
+      img,
+      object,
+      svg,
+      video {
+        display: block;
+        vertical-align: middle;
+      }
+      img,
+      video {
+        max-width: 100%;
+        height: auto;
+      }
+      [hidden]:where(:not([hidden="until-found"])) {
+        display: none;
+      }
+      @font-face {
+        font-family: Inter;
+        font-style: normal;
+        font-weight: 400;
+        font-display: swap;
+        src: url(fonts/inter-400.woff2) format("woff2");
+      }
+      @font-face {
+        font-family: Inter;
+        font-style: normal;
+        font-weight: 600;
+        font-display: swap;
+        src: url(fonts/inter-600.woff2) format("woff2");
+      }
+      @font-face {
+        font-family: Inter;
+        font-style: normal;
+        font-weight: 800;
+        font-display: swap;
+        src: url(fonts/inter-800.woff2) format("woff2");
+      }
+      html {
+        -webkit-text-size-adjust: 100%;
+        -moz-text-size-adjust: 100%;
+        text-size-adjust: 100%;
+      }
+      body,
+      html {
+        height: 100%;
+        overflow: hidden;
+        overscroll-behavior: none;
+      }
+      body {
+        height: var(--app-h, 100dvh);
         font-feature-settings: "cv11", "ss01", "ss03";
         -webkit-font-smoothing: antialiased;
         -moz-osx-font-smoothing: grayscale;
@@ -70,29 +385,84 @@
         line-height: 1.1;
         letter-spacing: -0.02em;
       }
-      .table-wrap {
-        max-height: 30rem;
-        overflow-y: auto;
-        overflow-x: hidden;
-        -webkit-overflow-scrolling: touch;
-        overscroll-behavior: contain;
-      }
       .mono {
         font-family:
-          ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
-          "Liberation Mono", "Courier New", monospace;
+          ui-monospace,
+          SFMono-Regular,
+          Menlo,
+          Monaco,
+          Consolas,
+          Liberation Mono,
+          Courier New,
+          monospace;
+        font-variant-numeric: tabular-nums;
       }
-
+      #hero {
+        display: grid;
+        grid-template-rows: 1fr;
+        transition:
+          grid-template-rows 0.26s ease,
+          opacity 0.18s ease;
+      }
+      #hero > .hero-inner {
+        overflow: hidden;
+        min-height: 0;
+      }
+      body.results #hero {
+        grid-template-rows: 0fr;
+        opacity: 0;
+      }
+      body.results #restOnly {
+        display: none;
+      }
+      .scroller {
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-gutter: stable;
+      }
+      .scroller::-webkit-scrollbar {
+        width: 12px;
+      }
+      .scroller::-webkit-scrollbar-thumb {
+        background: #cbd5e1;
+        border-radius: 99px;
+        border: 4px solid #fff;
+      }
+      input[type="search"]::-webkit-search-cancel-button,
+      input[type="search"]::-webkit-search-decoration {
+        -webkit-appearance: none;
+        appearance: none;
+      }
+      mark {
+        background: #fde68a;
+        color: inherit;
+        border-radius: 3px;
+        padding: 0 1px;
+      }
+      .row-btn:active {
+        background-color: #dbe5f0;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #hero {
+          transition: none;
+        }
+        * {
+          animation-duration: 0.001ms !important;
+          transition-duration: 0.001ms !important;
+        }
+      }
       @media print {
         @page {
           size: legal;
           margin: 0;
         }
-        html,
-        body {
+        body,
+        html {
           margin: 0 !important;
           padding: 0 !important;
           height: auto !important;
+          overflow: visible !important;
         }
         body * {
           visibility: hidden !important;
@@ -114,37 +484,669 @@
           display: none !important;
         }
       }
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border-width: 0;
+      }
+      .pointer-events-none {
+        pointer-events: none;
+      }
+      .visible {
+        visibility: visible;
+      }
+      .fixed {
+        position: fixed;
+      }
+      .absolute {
+        position: absolute;
+      }
+      .relative {
+        position: relative;
+      }
+      .inset-0 {
+        inset: 0;
+      }
+      .left-4 {
+        left: 1rem;
+      }
+      .right-2\.5 {
+        right: 0.625rem;
+      }
+      .top-1\/2 {
+        top: 50%;
+      }
+      .z-50 {
+        z-index: 50;
+      }
+      .col-start-1 {
+        grid-column-start: 1;
+      }
+      .col-start-2 {
+        grid-column-start: 2;
+      }
+      .col-start-3 {
+        grid-column-start: 3;
+      }
+      .-mx-2 {
+        margin-left: -0.5rem;
+        margin-right: -0.5rem;
+      }
+      .mx-auto {
+        margin-left: auto;
+        margin-right: auto;
+      }
+      .mb-1\.5 {
+        margin-bottom: 0.375rem;
+      }
+      .mb-2 {
+        margin-bottom: 0.5rem;
+      }
+      .mb-4 {
+        margin-bottom: 1rem;
+      }
+      .mt-2\.5 {
+        margin-top: 0.625rem;
+      }
+      .mt-6 {
+        margin-top: 1.5rem;
+      }
+      .block {
+        display: block;
+      }
+      .flex {
+        display: flex;
+      }
+      .inline-flex {
+        display: inline-flex;
+      }
+      .table {
+        display: table;
+      }
+      .grid {
+        display: grid;
+      }
+      .hidden {
+        display: none;
+      }
+      .h-1 {
+        height: 0.25rem;
+      }
+      .h-10 {
+        height: 2.5rem;
+      }
+      .h-14 {
+        height: 3.5rem;
+      }
+      .h-4 {
+        height: 1rem;
+      }
+      .h-5 {
+        height: 1.25rem;
+      }
+      .h-6 {
+        height: 1.5rem;
+      }
+      .h-8 {
+        height: 2rem;
+      }
+      .h-9 {
+        height: 2.25rem;
+      }
+      .h-full {
+        height: 100%;
+      }
+      .min-h-0 {
+        min-height: 0;
+      }
+      .min-h-\[1\.5rem\] {
+        min-height: 1.5rem;
+      }
+      .w-10 {
+        width: 2.5rem;
+      }
+      .w-4 {
+        width: 1rem;
+      }
+      .w-5 {
+        width: 1.25rem;
+      }
+      .w-9 {
+        width: 2.25rem;
+      }
+      .w-auto {
+        width: auto;
+      }
+      .w-full {
+        width: 100%;
+      }
+      .min-w-0 {
+        min-width: 0;
+      }
+      .max-w-2xl {
+        max-width: 42rem;
+      }
+      .max-w-5xl {
+        max-width: 64rem;
+      }
+      .max-w-md {
+        max-width: 28rem;
+      }
+      .flex-1 {
+        flex: 1 1 0%;
+      }
+      .flex-shrink-0 {
+        flex-shrink: 0;
+      }
+      .shrink {
+        flex-shrink: 1;
+      }
+      .-translate-y-1\/2 {
+        --tw-translate-y: -50%;
+        transform: translate(var(--tw-translate-x), var(--tw-translate-y))
+          rotate(var(--tw-rotate)) skewX(var(--tw-skew-x))
+          skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x))
+          scaleY(var(--tw-scale-y));
+      }
+      @keyframes spin {
+        to {
+          transform: rotate(1turn);
+        }
+      }
+      .animate-spin {
+        animation: spin 1s linear infinite;
+      }
+      .resize {
+        resize: both;
+      }
+      .grid-cols-3 {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .flex-col {
+        flex-direction: column;
+      }
+      .items-center {
+        align-items: center;
+      }
+      .items-baseline {
+        align-items: baseline;
+      }
+      .justify-center {
+        justify-content: center;
+      }
+      .justify-between {
+        justify-content: space-between;
+      }
+      .gap-1\.5 {
+        gap: 0.375rem;
+      }
+      .gap-3 {
+        gap: 0.75rem;
+      }
+      .gap-4 {
+        gap: 1rem;
+      }
+      .divide-y > :not([hidden]) ~ :not([hidden]) {
+        --tw-divide-y-reverse: 0;
+        border-top-width: calc(1px * (1 - var(--tw-divide-y-reverse)));
+        border-bottom-width: calc(1px * var(--tw-divide-y-reverse));
+      }
+      .divide-gray-100 > :not([hidden]) ~ :not([hidden]) {
+        --tw-divide-opacity: 1;
+        border-color: rgb(243 244 246 / var(--tw-divide-opacity, 1));
+      }
+      .overflow-hidden,
+      .truncate {
+        overflow: hidden;
+      }
+      .truncate {
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .rounded-full {
+        border-radius: 9999px;
+      }
+      .rounded-lg {
+        border-radius: 0.5rem;
+      }
+      .rounded-xl {
+        border-radius: 0.75rem;
+      }
+      .border {
+        border-width: 1px;
+      }
+      .border-0 {
+        border-width: 0;
+      }
+      .border-4 {
+        border-width: 4px;
+      }
+      .border-b {
+        border-bottom-width: 1px;
+      }
+      .border-gray-200 {
+        --tw-border-opacity: 1;
+        border-color: rgb(229 231 235 / var(--tw-border-opacity, 1));
+      }
+      .border-gray-300 {
+        --tw-border-opacity: 1;
+        border-color: rgb(209 213 219 / var(--tw-border-opacity, 1));
+      }
+      .border-t-brand {
+        --tw-border-opacity: 1;
+        border-top-color: rgb(0 39 86 / var(--tw-border-opacity, 1));
+      }
+      .bg-black\/75 {
+        background-color: rgba(0, 0, 0, 0.75);
+      }
+      .bg-brand {
+        --tw-bg-opacity: 1;
+        background-color: rgb(0 39 86 / var(--tw-bg-opacity, 1));
+      }
+      .bg-brand-50 {
+        --tw-bg-opacity: 1;
+        background-color: rgb(241 245 250 / var(--tw-bg-opacity, 1));
+      }
+      .bg-gray-50 {
+        --tw-bg-opacity: 1;
+        background-color: rgb(249 250 251 / var(--tw-bg-opacity, 1));
+      }
+      .bg-white {
+        --tw-bg-opacity: 1;
+        background-color: rgb(255 255 255 / var(--tw-bg-opacity, 1));
+      }
+      .bg-white\/15 {
+        background-color: hsla(0, 0%, 100%, 0.15);
+      }
+      .bg-white\/75 {
+        background-color: hsla(0, 0%, 100%, 0.75);
+      }
+      .p-3 {
+        padding: 0.75rem;
+      }
+      .p-4 {
+        padding: 1rem;
+      }
+      .p-6 {
+        padding: 1.5rem;
+      }
+      .px-2 {
+        padding-left: 0.5rem;
+        padding-right: 0.5rem;
+      }
+      .px-3\.5 {
+        padding-left: 0.875rem;
+        padding-right: 0.875rem;
+      }
+      .px-4 {
+        padding-left: 1rem;
+        padding-right: 1rem;
+      }
+      .px-5 {
+        padding-left: 1.25rem;
+        padding-right: 1.25rem;
+      }
+      .py-10 {
+        padding-top: 2.5rem;
+        padding-bottom: 2.5rem;
+      }
+      .py-2 {
+        padding-top: 0.5rem;
+        padding-bottom: 0.5rem;
+      }
+      .py-2\.5 {
+        padding-top: 0.625rem;
+        padding-bottom: 0.625rem;
+      }
+      .py-3 {
+        padding-top: 0.75rem;
+        padding-bottom: 0.75rem;
+      }
+      .py-8 {
+        padding-top: 2rem;
+        padding-bottom: 2rem;
+      }
+      .pb-3 {
+        padding-bottom: 0.75rem;
+      }
+      .pl-12 {
+        padding-left: 3rem;
+      }
+      .pr-24 {
+        padding-right: 6rem;
+      }
+      .pt-4 {
+        padding-top: 1rem;
+      }
+      .pt-7 {
+        padding-top: 1.75rem;
+      }
+      .text-left {
+        text-align: left;
+      }
+      .text-center {
+        text-align: center;
+      }
+      .text-right {
+        text-align: right;
+      }
+      .font-sans {
+        font-family:
+          Inter,
+          system-ui,
+          -apple-system,
+          Segoe UI,
+          Roboto,
+          Helvetica Neue,
+          Arial,
+          sans-serif;
+      }
+      .text-\[15px\] {
+        font-size: 15px;
+      }
+      .text-base {
+        font-size: 1rem;
+        line-height: 1.5rem;
+      }
+      .text-sm {
+        font-size: 0.875rem;
+        line-height: 1.25rem;
+      }
+      .text-xs {
+        font-size: 0.75rem;
+        line-height: 1rem;
+      }
+      .font-bold {
+        font-weight: 700;
+      }
+      .font-extrabold {
+        font-weight: 800;
+      }
+      .font-semibold {
+        font-weight: 600;
+      }
+      .uppercase {
+        text-transform: uppercase;
+      }
+      .leading-relaxed {
+        line-height: 1.625;
+      }
+      .tracking-\[0\.2em\] {
+        letter-spacing: 0.2em;
+      }
+      .tracking-tight {
+        letter-spacing: -0.025em;
+      }
+      .tracking-wider {
+        letter-spacing: 0.05em;
+      }
+      .text-brand {
+        --tw-text-opacity: 1;
+        color: rgb(0 39 86 / var(--tw-text-opacity, 1));
+      }
+      .text-gray-400 {
+        --tw-text-opacity: 1;
+        color: rgb(156 163 175 / var(--tw-text-opacity, 1));
+      }
+      .text-gray-500 {
+        --tw-text-opacity: 1;
+        color: rgb(107 114 128 / var(--tw-text-opacity, 1));
+      }
+      .text-gray-600 {
+        --tw-text-opacity: 1;
+        color: rgb(75 85 99 / var(--tw-text-opacity, 1));
+      }
+      .text-gray-700 {
+        --tw-text-opacity: 1;
+        color: rgb(55 65 81 / var(--tw-text-opacity, 1));
+      }
+      .text-gray-900 {
+        --tw-text-opacity: 1;
+        color: rgb(17 24 39 / var(--tw-text-opacity, 1));
+      }
+      .text-red-600 {
+        --tw-text-opacity: 1;
+        color: rgb(220 38 38 / var(--tw-text-opacity, 1));
+      }
+      .text-white {
+        --tw-text-opacity: 1;
+        color: rgb(255 255 255 / var(--tw-text-opacity, 1));
+      }
+      .antialiased {
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+      .shadow-sm {
+        --tw-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+        --tw-shadow-colored: 0 1px 2px 0 var(--tw-shadow-color);
+        box-shadow:
+          var(--tw-ring-offset-shadow, 0 0 #0000),
+          var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+      }
+      .blur {
+        --tw-blur: blur(8px);
+      }
+      .blur,
+      .grayscale {
+        filter: var(--tw-blur) var(--tw-brightness) var(--tw-contrast)
+          var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert)
+          var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow);
+      }
+      .grayscale {
+        --tw-grayscale: grayscale(100%);
+      }
+      .filter {
+        filter: var(--tw-blur) var(--tw-brightness) var(--tw-contrast)
+          var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert)
+          var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow);
+      }
+      .transition {
+        transition-property:
+          color,
+          background-color,
+          border-color,
+          text-decoration-color,
+          fill,
+          stroke,
+          opacity,
+          box-shadow,
+          transform,
+          filter,
+          -webkit-backdrop-filter;
+        transition-property:
+          color, background-color, border-color, text-decoration-color, fill,
+          stroke, opacity, box-shadow, transform, filter, backdrop-filter;
+        transition-property:
+          color,
+          background-color,
+          border-color,
+          text-decoration-color,
+          fill,
+          stroke,
+          opacity,
+          box-shadow,
+          transform,
+          filter,
+          backdrop-filter,
+          -webkit-backdrop-filter;
+        transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+        transition-duration: 0.15s;
+      }
+      .transition-colors {
+        transition-property:
+          color, background-color, border-color, text-decoration-color, fill,
+          stroke;
+        transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+        transition-duration: 0.15s;
+      }
+      .placeholder\:text-gray-400::-moz-placeholder {
+        --tw-text-opacity: 1;
+        color: rgb(156 163 175 / var(--tw-text-opacity, 1));
+      }
+      .placeholder\:text-gray-400::placeholder {
+        --tw-text-opacity: 1;
+        color: rgb(156 163 175 / var(--tw-text-opacity, 1));
+      }
+      .hover\:bg-brand-50:hover {
+        --tw-bg-opacity: 1;
+        background-color: rgb(241 245 250 / var(--tw-bg-opacity, 1));
+      }
+      .hover\:bg-brand-600:hover {
+        --tw-bg-opacity: 1;
+        background-color: rgb(0 58 122 / var(--tw-bg-opacity, 1));
+      }
+      .hover\:bg-gray-100:hover {
+        --tw-bg-opacity: 1;
+        background-color: rgb(243 244 246 / var(--tw-bg-opacity, 1));
+      }
+      .hover\:bg-gray-50:hover {
+        --tw-bg-opacity: 1;
+        background-color: rgb(249 250 251 / var(--tw-bg-opacity, 1));
+      }
+      .hover\:bg-white\/25:hover {
+        background-color: hsla(0, 0%, 100%, 0.25);
+      }
+      .hover\:text-gray-900:hover {
+        --tw-text-opacity: 1;
+        color: rgb(17 24 39 / var(--tw-text-opacity, 1));
+      }
+      .focus\:border-brand:focus {
+        --tw-border-opacity: 1;
+        border-color: rgb(0 39 86 / var(--tw-border-opacity, 1));
+      }
+      .focus\:outline-none:focus {
+        outline: 2px solid transparent;
+        outline-offset: 2px;
+      }
+      .focus\:ring-2:focus {
+        --tw-ring-offset-shadow: var(--tw-ring-inset) 0 0 0
+          var(--tw-ring-offset-width) var(--tw-ring-offset-color);
+        --tw-ring-shadow: var(--tw-ring-inset) 0 0 0
+          calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);
+        box-shadow:
+          var(--tw-ring-offset-shadow), var(--tw-ring-shadow),
+          var(--tw-shadow, 0 0 #0000);
+      }
+      .focus\:ring-brand:focus {
+        --tw-ring-opacity: 1;
+        --tw-ring-color: rgb(0 39 86/var(--tw-ring-opacity, 1));
+      }
+      .focus-visible\:ring-2:focus-visible {
+        --tw-ring-offset-shadow: var(--tw-ring-inset) 0 0 0
+          var(--tw-ring-offset-width) var(--tw-ring-offset-color);
+        --tw-ring-shadow: var(--tw-ring-inset) 0 0 0
+          calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);
+        box-shadow:
+          var(--tw-ring-offset-shadow), var(--tw-ring-shadow),
+          var(--tw-shadow, 0 0 #0000);
+      }
+      .focus-visible\:ring-inset:focus-visible {
+        --tw-ring-inset: inset;
+      }
+      .focus-visible\:ring-brand:focus-visible {
+        --tw-ring-opacity: 1;
+        --tw-ring-color: rgb(0 39 86/var(--tw-ring-opacity, 1));
+      }
+      .focus-visible\:ring-gray-400:focus-visible {
+        --tw-ring-opacity: 1;
+        --tw-ring-color: rgb(156 163 175/var(--tw-ring-opacity, 1));
+      }
+      .focus-visible\:ring-offset-2:focus-visible {
+        --tw-ring-offset-width: 2px;
+      }
+      .active\:scale-\[0\.98\]:active {
+        --tw-scale-x: 0.98;
+        --tw-scale-y: 0.98;
+        transform: translate(var(--tw-translate-x), var(--tw-translate-y))
+          rotate(var(--tw-rotate)) skewX(var(--tw-skew-x))
+          skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x))
+          scaleY(var(--tw-scale-y));
+      }
+      .disabled\:cursor-not-allowed:disabled {
+        cursor: not-allowed;
+      }
+      .disabled\:opacity-50:disabled {
+        opacity: 0.5;
+      }
+      @media (min-width: 640px) {
+        .sm\:block {
+          display: block;
+        }
+        .sm\:grid-cols-3 {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+        .sm\:px-8 {
+          padding-left: 2rem;
+          padding-right: 2rem;
+        }
+      }
+      @media (min-width: 768px) {
+        .md\:h-16 {
+          height: 4rem;
+        }
+        .md\:h-9 {
+          height: 2.25rem;
+        }
+        .md\:p-4 {
+          padding: 1rem;
+        }
+        .md\:py-10 {
+          padding-bottom: 2.5rem;
+        }
+        .md\:pt-10,
+        .md\:py-10 {
+          padding-top: 2.5rem;
+        }
+        .md\:text-base {
+          font-size: 1rem;
+          line-height: 1.5rem;
+        }
+        .md\:text-lg {
+          font-size: 1.125rem;
+          line-height: 1.75rem;
+        }
+        .md\:text-sm {
+          font-size: 0.875rem;
+          line-height: 1.25rem;
+        }
+        .md\:text-xl {
+          font-size: 1.25rem;
+          line-height: 1.75rem;
+        }
+      }
     </style>
 
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="apple-mobile-web-app-title" content="SYR Kiosk" />
-    <link rel="apple-touch-icon" href="/ImagesAssets/syracuse_logo" />
+    <link rel="icon" href="./ImagesAssets/syracuse_logo.png" />
+    <link rel="apple-touch-icon" href="./ImagesAssets/syracuse_logo.png" />
   </head>
 
-  <body class="min-h-screen bg-gray-50 font-sans text-gray-900 antialiased flex flex-col">
-    <header class="sticky top-0 z-40 bg-brand text-white shadow-sm print-hide">
-      <div class="max-w-8xl mx-auto px-5 sm:px-8 lg:px-12">
-        <div class="flex items-center justify-between h-16 md:h-20 gap-4">
-          <a
-            href="index.html"
-            class="flex items-center gap-3 md:gap-4 group min-w-0"
-          >
+  <body class="bg-gray-50 font-sans text-gray-900 antialiased flex flex-col">
+    <!-- Header -->
+    <header class="flex-shrink-0 bg-brand text-white shadow-sm print-hide">
+      <div class="max-w-5xl mx-auto px-5 sm:px-8">
+        <div class="flex items-center justify-between h-14 md:h-16 gap-4">
+          <a href="index.html" class="flex items-center gap-3 min-w-0">
             <img
               src="./ImagesAssets/syracuse_logo.png"
               alt=""
-              class="h-9 md:h-11 w-auto flex-shrink-0"
+              class="h-8 md:h-9 w-auto flex-shrink-0"
             />
             <span
-              class="text-lg md:text-2xl font-bold tracking-tight truncate"
+              class="text-base md:text-xl font-bold tracking-tight truncate"
             >
               City of Syracuse
             </span>
           </a>
-          <nav
-            aria-label="Primary"
-            class="flex items-center gap-1 flex-shrink-0"
-          >
+          <nav aria-label="Primary" class="flex-shrink-0">
             <a
               href="index.html"
               class="px-4 py-2 text-sm font-semibold text-white bg-white/15 rounded-lg hover:bg-white/25 transition-colors"
@@ -156,220 +1158,294 @@
       </div>
     </header>
 
-    <main class="flex-1">
-      <section class="max-w-5xl mx-auto px-5 sm:px-8 lg:px-12 pt-8 md:pt-12 pb-4 md:pb-6">
-        <p class="text-xs md:text-sm font-semibold text-brand uppercase tracking-[0.2em] mb-3">
-          Property Tax
-        </p>
-        <h1 class="page-title font-extrabold text-gray-900">
-          Account Summary Lookup
-        </h1>
-        <p class="mt-3 md:mt-4 text-base md:text-lg text-gray-600 max-w-2xl leading-relaxed">
-          Search by owner last name, address, or account number. Tap <span class="font-semibold text-gray-900">View Summary</span> to open the printable account summary.
-        </p>
-      </section>
+    <!-- Main -->
+    <main class="flex-1 min-h-0 flex flex-col">
+      <div class="flex-shrink-0 bg-white border-b border-gray-200">
+        <div class="max-w-5xl mx-auto px-5 sm:px-8">
+          <div id="hero">
+            <div class="hero-inner">
+              <div class="pt-7 md:pt-10">
+                <p
+                  class="text-xs font-semibold text-brand uppercase tracking-[0.2em] mb-2"
+                >
+                  Property Tax
+                </p>
+                <h1 class="page-title font-extrabold text-gray-900">
+                  Account Summary Lookup
+                </h1>
+                <p
+                  class="mt-2.5 text-base md:text-lg text-gray-600 max-w-2xl leading-relaxed"
+                >
+                  Search by owner last name, address, or account number.
+                </p>
+              </div>
+            </div>
+          </div>
 
-      <section class="max-w-5xl mx-auto px-5 sm:px-8 lg:px-12 pb-14 md:pb-20">
-        <div class="bg-white p-6 md:p-8 rounded-2xl shadow-card border border-gray-200">
-          <form id="taxForm" class="space-y-5">
-            <div>
-              <label
-                for="q"
-                class="block text-gray-900 font-semibold mb-2 text-base md:text-lg"
+          <form id="taxForm" class="pt-4 pb-3" autocomplete="off">
+            <label for="q" class="sr-only">
+              Search by name, address, or account number
+            </label>
+            <div class="relative">
+              <svg
+                class="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.25"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
               >
-                Search
-              </label>
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"
+                />
+              </svg>
               <input
                 id="q"
-                type="text"
-                class="w-full border border-gray-300 rounded-lg p-3.5 md:p-4 text-base focus:outline-none focus:ring-2 focus:ring-brand focus:border-brand transition placeholder:text-gray-400"
-                placeholder="Smith   |   233 Washington   |   165500xxxx"
-                autocomplete="off"
+                type="search"
+                enterkeyhint="search"
+                autocapitalize="characters"
+                spellcheck="false"
+                class="w-full border border-gray-300 rounded-xl pl-12 pr-24 h-14 md:h-16 text-base md:text-lg focus:outline-none focus:ring-2 focus:ring-brand focus:border-brand transition placeholder:text-gray-400"
+                placeholder="Smith   |   233 Washington   |   1655000206"
               />
-              <p class="mt-2 text-xs md:text-sm text-gray-500">
-                Live results show below. Tap <strong class="text-gray-700">View Summary</strong> to open the printable account summary.
-              </p>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <button
-                type="submit"
-                id="searchBtn"
-                class="w-full bg-brand text-white py-3.5 md:py-4 rounded-lg font-semibold hover:bg-brand-600 active:scale-[0.99] transition focus:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
-              >
-                Search
-              </button>
               <button
                 type="button"
                 id="clearBtn"
-                class="w-full border border-gray-300 text-gray-700 py-3.5 md:py-4 rounded-lg font-semibold hover:bg-gray-50 active:scale-[0.99] transition focus:outline-none focus-visible:ring-2 focus-visible:ring-gray-400 focus-visible:ring-offset-2"
+                class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 px-3.5 h-10 rounded-lg text-sm font-semibold text-gray-600 border border-gray-300 bg-white hover:bg-gray-50 active:scale-[0.98] transition focus:outline-none focus-visible:ring-2 focus-visible:ring-gray-400"
               >
                 Clear
               </button>
             </div>
           </form>
 
-          <div id="statusLine" class="mt-4 text-sm text-gray-600">
-            Loading directory...
+          <div
+            class="pb-3 flex items-baseline justify-between gap-4 min-h-[1.5rem]"
+          >
+            <p
+              id="matchInfo"
+              class="text-sm text-gray-600"
+              aria-live="polite"
+              aria-atomic="true"
+            ></p>
+            <p
+              id="refineHint"
+              class="text-sm text-gray-500 hidden text-right"
+            ></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Results -->
+      <div id="listScroller" class="scroller flex-1 min-h-0 bg-white">
+        <div class="max-w-5xl mx-auto px-5 sm:px-8">
+          <div id="restOnly" class="py-8 md:py-10">
+            <p class="text-xl font-semibold text-gray-900 mb-4"></p>
+            <dl class="grid gap-3 sm:grid-cols-3">
+              <div class="rounded-xl border border-gray-200 bg-gray-50 p-4">
+                <dt
+                  class="text-xl font-semibold tracking-wider text-brand mb-1.5"
+                >
+                  Owner Last Name
+                </dt>
+                <dd class="text-base text-gray-700">Smith</dd>
+              </div>
+              <div class="rounded-xl border border-gray-200 bg-gray-50 p-4">
+                <dt
+                  class="text-xl font-semibold tracking-wider text-brand mb-1.5"
+                >
+                  Address
+                </dt>
+                <dd class="text-base text-gray-700">233 Washington</dd>
+              </div>
+              <div class="rounded-xl border border-gray-200 bg-gray-50 p-4">
+                <dt
+                  class="text-xl font-semibold tracking-wider text-brand mb-1.5"
+                >
+                  Account Number
+                </dt>
+                <dd class="text-base text-gray-700 mono">1655000206</dd>
+              </div>
+            </dl>
+            <p id="statusLine" class="mt-6 text-sm text-gray-500">
+              Loading directory…
+            </p>
           </div>
 
-          <section class="mt-6">
-            <div class="flex items-center justify-between mb-3">
-              <h3 class="font-bold text-gray-900 text-base">Matches</h3>
-              <span id="matchInfo" class="text-xs text-gray-500"></span>
-            </div>
+          <ul id="resultsList" class="divide-y divide-gray-100"></ul>
 
-            <div class="table-wrap rounded-xl border border-gray-200 bg-white">
-              <table class="w-full text-sm">
-                <thead class="bg-gray-50 sticky top-0 border-b border-gray-200">
-                  <tr class="text-left">
-                    <th class="p-3 font-semibold text-gray-700 text-xs uppercase tracking-wider">Account #</th>
-                    <th class="p-3 font-semibold text-gray-700 text-xs uppercase tracking-wider">Address</th>
-                    <th class="p-3 font-semibold text-gray-700 text-xs uppercase tracking-wider">Name</th>
-                    <th class="p-3 w-36 font-semibold text-gray-700 text-xs uppercase tracking-wider">Action</th>
-                  </tr>
-                </thead>
-                <tbody id="resultsBody" class="divide-y divide-gray-200"></tbody>
-              </table>
-            </div>
+          <div id="sentinel" class="h-1"></div>
 
-            <p
-              id="noResults"
-              class="mt-4 hidden rounded-lg border border-amber-300 bg-amber-50 p-4 text-amber-900 text-sm leading-relaxed"
-            >
-              No results found. Check spelling or try a different search (owner last name, address, or account #). Type your exact account number.
+          <div id="noResults" class="hidden py-10 text-center">
+            <p class="text-base font-semibold text-gray-900 mb-1.5">
+              No matching accounts
             </p>
-          </section>
+            <p class="text-sm text-gray-600 max-w-md mx-auto leading-relaxed">
+              Check the spelling, or try just the last name or the street
+              number. Account numbers must be typed in full.
+            </p>
+          </div>
+
+          <div class="h-6"></div>
         </div>
-      </section>
+      </div>
     </main>
 
     <!-- PDF Modal -->
-    <div id="modal" class="fixed inset-0 z-50 hidden bg-black/75">
-      <div class="relative w-full h-full">
+    <div
+      id="modal"
+      class="fixed inset-0 z-50 hidden bg-black/75"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modalTitle"
+    >
+      <div class="absolute inset-0 bg-white flex flex-col overflow-hidden">
         <div
-          class="absolute inset-4 bg-white rounded-xl shadow-xl flex flex-col overflow-hidden"
+          class="flex-shrink-0 grid grid-cols-3 items-center p-3 md:p-4 border-b border-gray-200 print-hide"
         >
-          <div class="grid grid-cols-3 items-center p-4 border-b border-gray-200 print-hide">
-            <div class="col-start-1">
-              <button
-                id="modalClose"
-                class="inline-flex items-center gap-1.5 px-4 py-2 text-gray-700 hover:text-gray-900 hover:bg-gray-100 rounded-lg border border-gray-300 transition text-sm font-semibold focus:outline-none focus-visible:ring-2 focus-visible:ring-gray-400"
+          <div class="col-start-1">
+            <button
+              id="modalClose"
+              class="inline-flex items-center gap-1.5 px-4 py-2.5 text-gray-700 hover:text-gray-900 hover:bg-gray-100 rounded-lg border border-gray-300 transition text-sm font-semibold focus:outline-none focus-visible:ring-2 focus-visible:ring-gray-400"
+            >
+              <svg
+                class="w-4 h-4"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.25"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
               >
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.25" viewBox="0 0 24 24" aria-hidden="true">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
-                </svg>
-                Back
-              </button>
-            </div>
-            <div class="col-start-2 text-center">
-              <h3 class="font-bold text-gray-900 text-base md:text-lg">Account Summary</h3>
-            </div>
-            <div class="col-start-3 text-right">
-              <button
-                id="printBtn"
-                class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-semibold bg-brand text-white hover:bg-brand-600 active:scale-[0.98] transition disabled:opacity-50 disabled:cursor-not-allowed focus:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
-                disabled
-              >
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.25" viewBox="0 0 24 24" aria-hidden="true">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
-                </svg>
-                Print
-              </button>
-            </div>
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M15 19l-7-7 7-7"
+                />
+              </svg>
+              Back
+            </button>
           </div>
+          <div class="col-start-2 text-center min-w-0">
+            <h3
+              id="modalTitle"
+              class="font-bold text-gray-900 text-base md:text-lg"
+            >
+              Account Summary
+            </h3>
+            <p id="modalSub" class="text-xs text-gray-500 truncate mono"></p>
+          </div>
+          <div class="col-start-3 text-right">
+            <button
+              id="printBtn"
+              class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg text-sm font-semibold bg-brand text-white hover:bg-brand-600 active:scale-[0.98] transition disabled:opacity-50 disabled:cursor-not-allowed focus:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
+              disabled
+            >
+              <svg
+                class="w-4 h-4"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.25"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"
+                />
+              </svg>
+              Print
+            </button>
+          </div>
+        </div>
 
-          <div class="relative flex-1">
+        <div class="relative flex-1 min-h-0">
+          <div
+            id="modalLoader"
+            class="absolute inset-0 flex items-center justify-center bg-white/75 print-hide"
+          >
             <div
-              id="modalLoader"
-              class="absolute inset-0 flex items-center justify-center bg-white/75 print-hide"
-            >
-              <div
-                class="w-10 h-10 border-4 border-gray-200 border-t-gray-800 rounded-full animate-spin"
-              ></div>
-            </div>
-            <div
-              id="modalError"
-              class="absolute inset-0 hidden flex items-center justify-center bg-white print-hide"
-            >
-              <div class="text-center p-6">
-                <p class="text-red-600 font-semibold mb-2">
-                  Unable to load account summary
-                </p>
-                <p id="errorDetail" class="text-sm text-gray-600"></p>
-              </div>
-            </div>
-            <iframe
-              id="modalFrame"
-              title="Account Summary"
-              class="w-full h-full border-0"
-            ></iframe>
+              class="w-10 h-10 border-4 border-gray-200 border-t-brand rounded-full animate-spin"
+            ></div>
           </div>
+          <div
+            id="modalError"
+            class="absolute inset-0 hidden items-center justify-center bg-white print-hide"
+          >
+            <div class="text-center p-6">
+              <p class="text-red-600 font-semibold mb-2">
+                Unable to load account summary
+              </p>
+              <p id="errorDetail" class="text-sm text-gray-600"></p>
+            </div>
+          </div>
+          <iframe
+            id="modalFrame"
+            title="Account Summary"
+            class="w-full h-full border-0"
+          ></iframe>
         </div>
       </div>
     </div>
 
-    <footer class="bg-brand text-white mt-auto print-hide">
-      <div class="max-w-8xl mx-auto px-5 sm:px-8 lg:px-12 py-4 md:py-5">
-        <div
-          class="flex flex-col sm:flex-row items-center justify-between gap-3"
-        >
-          <a href="index.html" class="inline-flex items-center gap-3 group">
-            <img
-              src="./ImagesAssets/cityLogo.png"
-              alt=""
-              class="h-7 md:h-8 w-auto"
-            />
-            <span
-              class="text-sm font-semibold text-white group-hover:text-white/80 transition-colors"
-            >
-              City of Syracuse
-            </span>
-          </a>
-          <div class="flex items-center gap-5 text-xs md:text-sm">
-            <span class="text-white/60">
-              City Hall · 233 E. Washington St · Syracuse, NY 13202
-            </span>
-            <span class="text-white/40 hidden sm:inline">·</span>
-            <span class="text-white/60">
-              &copy; <span id="year"></span> City of Syracuse
-            </span>
-          </div>
-        </div>
-      </div>
-    </footer>
-
-    <script>
-      document.getElementById("year").textContent = new Date().getFullYear();
-    </script>
-
     <script>
       (function () {
-        /* ── CONFIG ── */
+        const DIRECTORY_URL = "CSV/Directory.txt";
         const CSV_URL = "CSV/Data.csv";
-        const DISPLAY_LIMIT = 100;
+        const PAGE_SIZE = 60;
+        const SCORE_CAP = 2000;
+        const IDLE_MS = 120000;
         const API_BASE =
-          "https://syracuseetax.go2gov.net/etaxtest/faces/SyracuseAccountSummary";
+          "https://syracuseetax.go2gov.net/etaxprd/faces/SyracuseAccountSummary";
         const API_TOKEN = "T258VFPE7TZQAUWHG4Z4";
 
         const directory = [];
         let csvReady = false;
         let currentBlobUrl = null;
 
+        let matches = [];
+        let totalCount = 0;
+        let rendered = 0;
+        let activeTokens = [];
+
+        const body = document.body;
         const qInput = document.getElementById("q");
-        const resultsBody = document.getElementById("resultsBody");
+        const clearBtn = document.getElementById("clearBtn");
+        const listEl = document.getElementById("resultsList");
+        const scroller = document.getElementById("listScroller");
+        const sentinel = document.getElementById("sentinel");
         const noResultsEl = document.getElementById("noResults");
         const statusLine = document.getElementById("statusLine");
         const matchInfo = document.getElementById("matchInfo");
+        const refineHint = document.getElementById("refineHint");
 
         const modal = document.getElementById("modal");
         const frame = document.getElementById("modalFrame");
         const loader = document.getElementById("modalLoader");
         const modalError = document.getElementById("modalError");
         const errorDetail = document.getElementById("errorDetail");
+        const modalSub = document.getElementById("modalSub");
         const modalClose = document.getElementById("modalClose");
         const printBtn = document.getElementById("printBtn");
 
+        function setAppHeight() {
+          const vv = window.visualViewport;
+          const h = vv ? vv.height : window.innerHeight;
+          document.documentElement.style.setProperty("--app-h", h + "px");
+          window.scrollTo(0, 0);
+        }
+        setAppHeight();
+        if (window.visualViewport) {
+          window.visualViewport.addEventListener("resize", setAppHeight);
+          window.visualViewport.addEventListener("scroll", setAppHeight);
+        }
+        window.addEventListener("orientationchange", () =>
+          setTimeout(setAppHeight, 250),
+        );
+        window.addEventListener("resize", setAppHeight);
+
+        /* ── TEXT NORMALIZATION ── */
         const ABBR = [
           /\bSTREET\b/g,
           /\bAVENUE\b/g,
@@ -399,35 +1475,73 @@
 
         const digitsOnly = (s) => (s || "").toString().replace(/\D+/g, "");
 
-        function loadCSV() {
-          statusLine.textContent = "Loading directory...";
-          Papa.parse(CSV_URL, {
-            download: true,
-            header: false,
-            skipEmptyLines: true,
-            complete: (res) => {
-              const rows = res.data || [];
-              const looksBad = !rows.length || rows[0].length < 10;
-              if (looksBad) {
-                fetch(CSV_URL)
-                  .then((r) => r.text())
-                  .then((t) => buildIndex(parseSingleQuotedCSV(t)));
-              } else {
-                buildIndex(rows);
+        const esc = (s) =>
+          String(s).replace(
+            /[&<>"']/g,
+            (c) =>
+              ({
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#39;",
+              })[c],
+          );
+
+        function highlight(text, tokens) {
+          const safe = esc(text || "");
+          if (!tokens.length) return safe;
+          const parts = tokens
+            .map((t) => t.replace(/&/g, ""))
+            .filter((t) => t.length >= 2)
+            .map((t) => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"))
+            .sort((a, b) => b.length - a.length);
+          if (!parts.length) return safe;
+          try {
+            return safe.replace(
+              new RegExp("(" + parts.join("|") + ")", "gi"),
+              "<mark>$1</mark>",
+            );
+          } catch (_) {
+            return safe;
+          }
+        }
+
+        function loadDirectory() {
+          statusLine.textContent = "Loading directory…";
+          fetch(DIRECTORY_URL)
+            .then((r) => {
+              if (!r.ok) throw new Error("no slim directory");
+              return r.text();
+            })
+            .then((text) => {
+              for (const line of text.split("\n")) {
+                if (!line) continue;
+                const a = line.indexOf("\t");
+                const b = line.indexOf("\t", a + 1);
+                if (a < 0 || b < 0) continue;
+                addRow(
+                  line.slice(0, a),
+                  line.slice(a + 1, b),
+                  line.slice(b + 1),
+                );
               }
-            },
-            error: () => {
+              finishIndex();
+            })
+            .catch(() =>
               fetch(CSV_URL)
                 .then((r) => r.text())
-                .then((t) => buildIndex(parseSingleQuotedCSV(t)));
-            },
-          });
+                .then((t) => buildIndex(parseSingleQuotedCSV(t)))
+                .catch(() => {
+                  statusLine.textContent =
+                    "Directory unavailable. Please ask a clerk for help.";
+                }),
+            );
         }
 
         function parseSingleQuotedCSV(text) {
           const out = [];
-          const lines = text.split(/\r?\n/);
-          for (let line of lines) {
+          for (let line of text.split(/\r?\n/)) {
             if (!line) continue;
             if (line[0] === '"' && line[line.length - 1] === '"')
               line = line.slice(1, -1);
@@ -453,6 +1567,23 @@
           return out;
         }
 
+        function addRow(acct, address, name) {
+          const hayAddr = normalizeAddr(address);
+          const houseMatch = hayAddr.match(/^(\d+)/);
+          directory.push({
+            account: acct,
+            address,
+            name,
+            hayAddr,
+            hayName: clean(name),
+            hayAcct: acct,
+            streetKey: hayAddr.replace(/^[\d\s\/-]+/, ""),
+            houseNum: houseMatch
+              ? parseInt(houseMatch[1], 10)
+              : Number.MAX_SAFE_INTEGER,
+          });
+        }
+
         function buildIndex(rows) {
           const seen = new Set();
           for (const r of rows) {
@@ -467,18 +1598,22 @@
             const key = acct + "|" + address + "|" + ownerName;
             if (seen.has(key)) continue;
             seen.add(key);
-            directory.push({
-              account: acct,
-              address,
-              name: ownerName,
-              hayAddr: normalizeAddr(address),
-              hayName: clean(ownerName),
-              hayAcct: acct,
-            });
+            addRow(acct, address, ownerName);
+          }
+          finishIndex();
+        }
+
+        const nameWords = new Set();
+
+        function finishIndex() {
+          for (const row of directory) {
+            const w = row.hayName.split(" ")[0];
+            if (w && w.length >= 4) nameWords.add(w);
           }
           csvReady = true;
-          statusLine.textContent = "";
-          statusLine.classList.add("hidden");
+          statusLine.textContent =
+            directory.length.toLocaleString() + " accounts";
+          if ((qInput.value || "").trim()) runSearch();
         }
 
         function rowMatchesTokens(row, tokens) {
@@ -490,81 +1625,262 @@
                 return false;
               continue;
             }
-            const T = t;
-            const Tshort = T.length > 4 ? T.slice(0, T.length - 1) : T;
-            if (!hayCombo.includes(T) && !hayCombo.includes(Tshort))
+            const Tshort = t.length > 4 ? t.slice(0, t.length - 1) : t;
+            if (!hayCombo.includes(t) && !hayCombo.includes(Tshort))
               return false;
           }
           return true;
         }
 
-        function matchRows(query, limit) {
-          const raw = clean(query);
-          if (!raw) return [];
-          const tokens = raw.split(" ").filter(Boolean);
-          const out = [];
-          for (const row of directory) {
-            if (rowMatchesTokens(row, tokens)) {
-              out.push(row);
-              if (out.length >= limit) break;
+        const wordStart = (hay, t) =>
+          hay.startsWith(t) || hay.indexOf(" " + t) !== -1;
+
+        /* ── RANK ── */
+        function scoreRow(row, tokens, raw) {
+          if (row.hayAcct === raw) return 1e6;
+          let s = 0;
+          if (raw.length >= 4 && row.hayAcct.startsWith(raw)) s += 5000;
+          for (const t of tokens) {
+            const d = digitsOnly(t);
+            if (d) {
+              if (row.hayAcct.startsWith(d)) s += 400;
+              else if (row.hayAcct.includes(d)) s += 120;
+              if (row.hayAddr.startsWith(d)) s += 350;
+              else if (row.hayAddr.includes(d)) s += 70;
+              continue;
             }
+            if (row.hayName.startsWith(t)) s += 500;
+            else if (wordStart(row.hayName, t)) s += 320;
+            else if (row.hayName.includes(t)) s += 110;
+
+            if (wordStart(row.hayAddr, t)) s += 220;
+            else if (row.hayAddr.includes(t)) s += 60;
           }
-          return out;
+          return s;
         }
 
-        function renderResults(rows, hitLimit) {
-          resultsBody.innerHTML = "";
-          if (!rows.length) {
-            (qInput.value || "").trim() !== ""
-              ? noResultsEl.classList.remove("hidden")
-              : noResultsEl.classList.add("hidden");
+        function editDistance(a, b, max) {
+          const la = a.length,
+            lb = b.length;
+          if (Math.abs(la - lb) > max) return max + 1;
+          let prev2 = null;
+          let prev = new Array(lb + 1);
+          for (let j = 0; j <= lb; j++) prev[j] = j;
+          for (let i = 1; i <= la; i++) {
+            const cur = new Array(lb + 1);
+            cur[0] = i;
+            let best = cur[0];
+            for (let j = 1; j <= lb; j++) {
+              cur[j] = Math.min(
+                prev[j] + 1,
+                cur[j - 1] + 1,
+                prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1),
+              );
+              if (
+                prev2 &&
+                i > 1 &&
+                j > 1 &&
+                a[i - 1] === b[j - 2] &&
+                a[i - 2] === b[j - 1]
+              ) {
+                cur[j] = Math.min(cur[j], prev2[j - 2] + 1);
+              }
+              if (cur[j] < best) best = cur[j];
+            }
+            if (best > max) return max + 1;
+            prev2 = prev;
+            prev = cur;
+          }
+          return prev[lb];
+        }
+
+        function closestName(q) {
+          const max = q.length >= 5 ? 2 : 1;
+          let best = null,
+            bestD = max + 1;
+          for (const w of nameWords) {
+            if (w[0] !== q[0]) continue;
+            const d = editDistance(q, w, max);
+            if (d < bestD) {
+              bestD = d;
+              best = w;
+              if (d === 1) break;
+            }
+          }
+          return bestD <= max ? best : null;
+        }
+
+        function collect(tokens, raw) {
+          let total = 0;
+          const out = [];
+          for (const row of directory) {
+            if (!rowMatchesTokens(row, tokens)) continue;
+            total++;
+            if (out.length < SCORE_CAP) {
+              row._s = scoreRow(row, tokens, raw);
+              out.push(row);
+            }
+          }
+          out.sort((a, b) => {
+            if (b._s !== a._s) return b._s - a._s;
+            if (a.streetKey !== b.streetKey)
+              return a.streetKey < b.streetKey ? -1 : 1;
+            return a.houseNum - b.houseNum;
+          });
+          return { total, out };
+        }
+
+        function runSearch() {
+          const raw = clean(qInput.value || "");
+          const hasQuery = raw.length > 0;
+
+          body.classList.toggle("results", hasQuery);
+          clearBtn.classList.toggle("hidden", !hasQuery);
+
+          listEl.innerHTML = "";
+          rendered = 0;
+          matches = [];
+          totalCount = 0;
+          noResultsEl.classList.add("hidden");
+
+          if (!hasQuery) {
+            activeTokens = [];
             matchInfo.textContent = "";
+            refineHint.classList.add("hidden");
             return;
           }
-          noResultsEl.classList.add("hidden");
-          rows.forEach((r) => {
-            const tr = document.createElement("tr");
-            tr.className = "hover:bg-gray-50 transition-colors";
-            tr.innerHTML = `
-              <td class="p-3 mono text-gray-900">${r.account}</td>
-              <td class="p-3 text-gray-700">${r.address || "\u2014"}</td>
-              <td class="p-3 text-gray-700">${r.name || "\u2014"}</td>
-              <td class="p-3"><button class="w-full rounded-lg bg-brand px-3 py-2 text-white text-sm font-semibold hover:bg-brand-600 active:scale-[0.98] transition focus:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2">View Summary</button></td>
-            `;
-            tr.querySelector("button").addEventListener("click", () =>
-              openSummary(r.account),
+          if (!csvReady) {
+            matchInfo.textContent = "Loading directory…";
+            return;
+          }
+          let tokens = raw.split(" ").filter(Boolean);
+          let result = collect(tokens, raw);
+          let corrected = null;
+
+          if (
+            !result.total &&
+            tokens.length === 1 &&
+            raw.length >= 4 &&
+            /^[A-Z]+$/.test(raw)
+          ) {
+            const guess = closestName(raw);
+            if (guess) {
+              corrected = guess;
+              tokens = [guess];
+              result = collect(tokens, guess);
+            }
+          }
+
+          activeTokens = tokens;
+          totalCount = result.total;
+          matches = result.out;
+
+          if (!totalCount) {
+            matchInfo.textContent = "No matches";
+            refineHint.classList.add("hidden");
+            noResultsEl.classList.remove("hidden");
+            return;
+          }
+
+          matchInfo.textContent =
+            totalCount.toLocaleString() +
+            (totalCount === 1 ? " match" : " matches") +
+            (corrected ? " for “" + corrected + "”" : "");
+
+          if (corrected) {
+            refineHint.textContent = "No results for “" + raw + "”";
+            refineHint.classList.remove("hidden");
+          } else if (totalCount > PAGE_SIZE) {
+            refineHint.textContent =
+              tokens.length === 1
+                ? "Add a first name or street to narrow"
+                : "Scroll for more, or add another word";
+            refineHint.classList.remove("hidden");
+          } else {
+            refineHint.classList.add("hidden");
+          }
+
+          renderMore();
+          scroller.scrollTop = 0;
+        }
+
+        function renderMore() {
+          const slice = matches.slice(rendered, rendered + PAGE_SIZE);
+          if (!slice.length) return;
+          const frag = document.createDocumentFragment();
+
+          for (const r of slice) {
+            const li = document.createElement("li");
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className =
+              "row-btn w-full text-left flex items-center gap-4 py-3 px-2 -mx-2 rounded-lg " +
+              "hover:bg-brand-50 transition-colors focus:outline-none " +
+              "focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-inset";
+            btn.setAttribute(
+              "aria-label",
+              "View summary for " +
+                (r.address || "unknown address") +
+                ", " +
+                (r.name || "unknown owner") +
+                ", account " +
+                r.account,
             );
-            resultsBody.appendChild(tr);
-          });
-          matchInfo.textContent = `Showing ${rows.length} ${
-            rows.length === 1 ? "match" : "matches"
-          }${hitLimit ? " (first " + DISPLAY_LIMIT + " shown)" : ""}`;
+            btn.innerHTML =
+              '<span class="min-w-0 flex-1">' +
+              '<span class="block text-[15px] md:text-base font-semibold text-gray-900 truncate">' +
+              (highlight(r.address, activeTokens) || "&mdash;") +
+              "</span>" +
+              '<span class="block text-sm text-gray-600 truncate">' +
+              (highlight(r.name, activeTokens) || "&mdash;") +
+              "</span>" +
+              "</span>" +
+              '<span class="mono text-xs md:text-sm text-gray-500 flex-shrink-0 hidden sm:block">' +
+              highlight(r.account, activeTokens) +
+              "</span>" +
+              '<span class="flex-shrink-0 w-9 h-9 rounded-full bg-brand-50 text-brand flex items-center justify-center">' +
+              '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">' +
+              '<path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>' +
+              "</svg>" +
+              "</span>";
+            btn.addEventListener("click", () => openSummary(r));
+            li.appendChild(btn);
+            frag.appendChild(li);
+          }
+
+          listEl.appendChild(frag);
+          rendered += slice.length;
+        }
+
+        if ("IntersectionObserver" in window) {
+          new IntersectionObserver(
+            (entries) => {
+              if (entries[0].isIntersecting && rendered < matches.length)
+                renderMore();
+            },
+            { root: scroller, rootMargin: "400px" },
+          ).observe(sentinel);
         }
 
         let debounce;
-        function doLiveSearch() {
+        function onType() {
           clearTimeout(debounce);
-          debounce = setTimeout(() => {
-            if (!csvReady) return;
-            const rows = matchRows(qInput.value || "", DISPLAY_LIMIT);
-            renderResults(rows, rows.length >= DISPLAY_LIMIT);
-          }, 120);
+          debounce = setTimeout(runSearch, 120);
         }
-
-        qInput.addEventListener("input", doLiveSearch);
-        qInput.addEventListener("focus", doLiveSearch);
+        qInput.addEventListener("input", onType);
+        qInput.addEventListener("focus", onType);
         document.getElementById("taxForm").addEventListener("submit", (e) => {
           e.preventDefault();
-          doLiveSearch();
-          resultsBody.scrollIntoView({ behavior: "smooth", block: "start" });
+          clearTimeout(debounce);
+          runSearch();
+          qInput.blur();
         });
-        document.getElementById("clearBtn").addEventListener("click", () => {
+        clearBtn.addEventListener("click", () => {
           qInput.value = "";
-          doLiveSearch();
+          runSearch();
           qInput.focus();
         });
 
-        /* ── ACCOUNT SUMMARY (eTax API) ── */
         function cleanupBlob() {
           if (currentBlobUrl) {
             URL.revokeObjectURL(currentBlobUrl);
@@ -572,26 +1888,28 @@
           }
         }
 
-        async function openSummary(accountNumber) {
+        let lastFocused = null;
+
+        async function openSummary(row) {
+          lastFocused = document.activeElement;
           cleanupBlob();
           modalError.classList.add("hidden");
+          modalError.classList.remove("flex");
           loader.classList.remove("hidden");
           printBtn.disabled = true;
+          modalSub.textContent = row.account;
           frame.src = "about:blank";
           modal.classList.remove("hidden");
+          modalClose.focus();
 
           try {
-            const url = `${API_BASE}?account=${encodeURIComponent(accountNumber)}`;
+            const url =
+              API_BASE + "?account=" + encodeURIComponent(row.account);
             const response = await fetch(url, {
-              headers: {
-                Authorization: `Bearer ${API_TOKEN}`,
-              },
+              headers: { Authorization: "Bearer " + API_TOKEN },
             });
-
-            if (!response.ok) {
-              throw new Error(`Server returned ${response.status}`);
-            }
-
+            if (!response.ok)
+              throw new Error("Server returned " + response.status);
             const blob = await response.blob();
             currentBlobUrl = URL.createObjectURL(blob);
             frame.src = currentBlobUrl;
@@ -599,6 +1917,7 @@
             loader.classList.add("hidden");
             errorDetail.textContent = err.message || "Please try again.";
             modalError.classList.remove("hidden");
+            modalError.classList.add("flex");
           }
         }
 
@@ -634,10 +1953,30 @@
           modal.classList.add("hidden");
           modalError.classList.add("hidden");
           cleanupBlob();
+          if (lastFocused && lastFocused.focus) lastFocused.focus();
         }
         modalClose.addEventListener("click", closeModal);
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape" && !modal.classList.contains("hidden"))
+            closeModal();
+        });
 
-        loadCSV();
+        let idleTimer;
+        function resetIdle() {
+          clearTimeout(idleTimer);
+          idleTimer = setTimeout(() => {
+            if (!modal.classList.contains("hidden")) closeModal();
+            qInput.value = "";
+            runSearch();
+          }, IDLE_MS);
+        }
+        ["pointerdown", "keydown", "input", "touchstart"].forEach((ev) =>
+          document.addEventListener(ev, resetIdle, { passive: true }),
+        );
+        resetIdle();
+
+        loadDirectory();
+        qInput.focus();
       })();
     </script>
   </body>
